@@ -1,0 +1,2399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City Garbage to Clean Gas – Andhra Pradesh · Kumaresan Ramasamy</title>
+<meta name="author" content="Kumaresan Ramasamy">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<!-- Three.js 3D Engine via High-Speed CDN with automatic fallback -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+  if (!window.THREE) {
+    document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>');
+  }
+</script>
+
+<style>
+  :root{
+    --dark:#0F2E25; --dark2:#173F33; --dark3:#0B231C; --light:#F6F2E8; --card:#FFFDF8;
+    --amber:#E8A33D; --amber-bright:#FFB648; --amber-glow:rgba(232, 163, 61, 0.35);
+    --green:#3E8C66; --green-bright:#4EFA90; --green-glow:rgba(62, 140, 102, 0.4);
+    --cyan:#00E5BE; --cyan-glow:rgba(0, 229, 190, 0.35);
+    --text:#14261F; --muted:#4A5A52; --soft:#C9DDD2; --line:#E4DCC8;
+    --border-dark:rgba(201, 221, 210, 0.15);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Nunito Sans',Arial,sans-serif;background:var(--light);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.big{font-family:'Rubik',Arial,sans-serif}
+  section{padding:56px 22px;position:relative;overflow:hidden}
+  .wrap{max-width:1120px;margin:0 auto;position:relative}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:3px;color:var(--amber);text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .eyebrow::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber)}
+  h2{font-size:clamp(28px,6vw,46px);line-height:1.15;margin-bottom:26px}
+  h3{font-size:20px;margin-bottom:6px}
+  p{font-size:17px}
+  .dark{background:var(--dark);color:var(--light)}
+  .dark p{color:var(--soft)}
+  .amber{background:var(--amber);color:var(--dark)}
+
+  /* Buttons & Pills */
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;border-radius:999px;font-family:'Rubik',Arial,sans-serif;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:all .25s ease;border:none}
+  .btn-amber{background:var(--amber);color:var(--dark);box-shadow:0 6px 20px var(--amber-glow)}
+  .btn-amber:hover{background:var(--amber-bright);transform:translateY(-2px);box-shadow:0 8px 24px var(--amber-glow)}
+  .btn-ghost{background:rgba(201,221,210,0.12);color:var(--light);border:1px solid rgba(201,221,210,0.3)}
+  .btn-ghost:hover{background:rgba(201,221,210,0.22);border-color:var(--amber);color:var(--amber)}
+
+  /* Hero Section with 3D Viewport */
+  .hero{min-height:92vh;display:flex;align-items:center;padding-top:40px;padding-bottom:48px}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:36px;align-items:center;width:100%}
+  @media(min-width:960px){.hero-grid{grid-template-columns:1.05fr 1.2fr}}
+  .hero-text{z-index:2}
+  .hero h1{font-size:clamp(40px,7.5vw,76px);line-height:1.04;margin-bottom:20px}
+  .hero h1 span.highlight{color:var(--amber);text-shadow:0 0 24px rgba(232,163,61,0.4)}
+  .hero p.lead{font-size:clamp(17px,2.4vw,21px);max-width:580px;color:var(--soft);margin-bottom:28px}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+  .hbadge{display:inline-flex;align-items:center;gap:8px;background:rgba(23,63,51,0.85);border:1px solid rgba(201,221,210,0.25);padding:8px 14px;border-radius:12px;font-size:13px;font-weight:700;color:var(--light);backdrop-filter:blur(6px)}
+  .hbadge .dot{width:8px;height:8px;border-radius:50%;background:var(--green-bright);box-shadow:0 0 8px var(--green-bright);animation:pulse-dot 2s infinite}
+  @keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.85)}}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+
+  /* 3D Viewport in Hero */
+  .hero-3d-card{position:relative;width:100%;height:480px;background:radial-gradient(ellipse at center,#173F33 0%,#0A1F18 80%);border:1px solid rgba(201,221,210,0.25);border-radius:28px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.4),0 0 40px rgba(62,140,102,0.15)}
+  @media(min-width:960px){.hero-3d-card{height:540px}}
+  .canvas-3d{width:100%;height:100%;display:block;cursor:grab}
+  .canvas-3d:active{cursor:grabbing}
+  .hero-3d-hud{position:absolute;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:3}
+  .live-pill{pointer-events:auto;background:rgba(15,46,37,0.88);backdrop-filter:blur(10px);border:1px solid rgba(232,163,61,0.4);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;color:var(--amber);display:flex;align-items:center;gap:7px;letter-spacing:1px;text-transform:uppercase}
+  .live-pill .rec{width:8px;height:8px;border-radius:50%;background:#FF4A4A;box-shadow:0 0 8px #FF4A4A;animation:blink 1.2s infinite}
+  @keyframes blink{50%{opacity:0.2}}
+  .hero-3d-controls{position:absolute;bottom:16px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-end;z-index:3;pointer-events:none}
+  .cam-pills{display:flex;gap:6px;pointer-events:auto;flex-wrap:wrap}
+  .cam-btn{background:rgba(15,46,37,0.85);backdrop-filter:blur(8px);border:1px solid rgba(201,221,210,0.25);color:var(--soft);padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s ease}
+  .cam-btn:hover,.cam-btn.active{background:var(--amber);color:var(--dark);border-color:var(--amber);transform:translateY(-1px)}
+  .drag-hint{pointer-events:none;background:rgba(11,35,28,0.75);backdrop-filter:blur(6px);padding:5px 12px;border-radius:999px;font-size:11px;color:var(--soft);border:1px solid rgba(201,221,210,0.2)}
+
+  /* 3D Transformation Studio Section */
+  .transform-studio{background:linear-gradient(180deg,#0F2E25 0%,#091D17 100%);padding-top:72px;padding-bottom:72px;border-top:1px solid var(--border-dark);border-bottom:1px solid var(--border-dark)}
+  .studio-header{text-align:center;max-width:760px;margin:0 auto 36px}
+  .studio-header h2{margin-bottom:12px}
+  .studio-header p{color:var(--soft);font-size:18px}
+
+  /* Interactive Stage Stepper */
+  .stage-stepper{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:22px;scrollbar-width:thin}
+  .stage-stepper::-webkit-scrollbar{height:4px}
+  .stage-stepper::-webkit-scrollbar-thumb{background:var(--amber);border-radius:4px}
+  .stage-step{flex:1;min-width:170px;background:rgba(23,63,51,0.6);border:1px solid rgba(201,221,210,0.2);border-radius:14px;padding:12px 14px;cursor:pointer;transition:all .25s ease;text-align:left;position:relative}
+  .stage-step:hover{background:rgba(23,63,51,0.95);border-color:var(--soft);transform:translateY(-2px)}
+  .stage-step.active{background:rgba(23,63,51,1);border-color:var(--amber);box-shadow:0 0 20px var(--amber-glow)}
+  .stage-step.active::after{content:'';position:absolute;bottom:-1px;left:14px;right:14px;height:3px;background:var(--amber);border-radius:3px}
+  .stage-step .snum{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--amber);text-transform:uppercase;margin-bottom:4px;display:flex;align-items:center;justify-content:space-between}
+  .stage-step .sname{font-size:14px;font-weight:700;color:var(--light);font-family:'Rubik',Arial,sans-serif}
+  .stage-step .ssub{font-size:11px;color:var(--soft);opacity:0.85;margin-top:2px}
+
+  /* 3D Studio Workspace Layout */
+  .studio-viewport-wrap{position:relative;background:#061410;border:1px solid rgba(201,221,210,0.25);border-radius:24px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,0.6)}
+  .studio-canvas-container{width:100%;height:580px;position:relative}
+  @media(min-width:960px){.studio-canvas-container{height:640px}}
+
+  /* Studio Telemetry Overlay HUD */
+  .studio-hud-top{position:absolute;top:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:4;gap:12px;flex-wrap:wrap}
+  .hud-badge-group{display:flex;gap:8px;pointer-events:auto;flex-wrap:wrap}
+  .hud-badge{background:rgba(15,46,37,0.9);backdrop-filter:blur(10px);border:1px solid rgba(201,221,210,0.3);border-radius:12px;padding:8px 14px;font-size:13px;font-weight:700;color:var(--light);display:flex;align-items:center;gap:8px}
+  .hud-badge span.val{color:var(--amber);font-weight:800}
+
+  .studio-view-modes{display:flex;gap:6px;pointer-events:auto}
+  .mode-btn{background:rgba(15,46,37,0.85);backdrop-filter:blur(8px);border:1px solid rgba(201,221,210,0.25);color:var(--soft);padding:7px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s ease}
+  .mode-btn:hover,.mode-btn.active{background:var(--amber);color:var(--dark);border-color:var(--amber)}
+
+  /* Bottom Telemetry Card */
+  .studio-hud-bottom{position:absolute;bottom:18px;left:18px;right:18px;display:grid;grid-template-columns:1fr;gap:14px;pointer-events:none;z-index:4}
+  @media(min-width:840px){.studio-hud-bottom{grid-template-columns:1.5fr 1fr}}
+  
+  .telemetry-card{pointer-events:auto;background:rgba(11,35,28,0.92);backdrop-filter:blur(16px);border:1px solid rgba(201,221,210,0.3);border-radius:18px;padding:18px 20px;color:var(--light);box-shadow:0 12px 36px rgba(0,0,0,0.4)}
+  .telemetry-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .telemetry-title{font-size:18px;font-weight:700;color:var(--amber);display:flex;align-items:center;gap:8px}
+  .telemetry-stage-tag{font-size:11px;font-weight:800;background:rgba(232,163,61,0.2);color:var(--amber);padding:4px 8px;border-radius:6px;border:1px solid rgba(232,163,61,0.4)}
+  .telemetry-desc{font-size:14px;color:var(--soft);line-height:1.45;margin-bottom:12px}
+  .telemetry-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+  .t-metric{background:rgba(23,63,51,0.7);padding:8px 12px;border-radius:10px;border:1px solid rgba(201,221,210,0.15)}
+  .t-label{font-size:11px;color:var(--soft);text-transform:uppercase;letter-spacing:0.5px}
+  .t-value{font-size:16px;font-weight:800;color:var(--light);font-family:'Rubik',Arial,sans-serif;margin-top:2px}
+  .t-value.amber{color:var(--amber)}
+  .t-value.green{color:var(--green-bright)}
+
+  /* Controls Panel */
+  .controls-card{pointer-events:auto;background:rgba(11,35,28,0.92);backdrop-filter:blur(16px);border:1px solid rgba(201,221,210,0.3);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+  .controls-row{display:flex;justify-content:space-between;align-items:center}
+  .ctrl-label{font-size:13px;font-weight:700;color:var(--soft)}
+  .playback-btn-group{display:flex;gap:8px}
+  .ctrl-btn{background:rgba(23,63,51,0.85);border:1px solid rgba(201,221,210,0.25);color:var(--light);padding:8px 14px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s ease;display:inline-flex;align-items:center;gap:6px}
+  .ctrl-btn:hover{background:var(--amber);color:var(--dark);border-color:var(--amber)}
+  .ctrl-btn.active{background:var(--amber);color:var(--dark);border-color:var(--amber)}
+  .tour-progress-bar{width:100%;height:4px;background:rgba(201,221,210,0.15);border-radius:2px;overflow:hidden;margin-top:6px}
+  .tour-progress-fill{height:100%;width:0%;background:var(--amber);transition:width 0.1s linear}
+
+  /* Interactive Mass Balance Calculator */
+  .calc-card{background:var(--card);border:2px solid var(--amber);border-radius:24px;padding:32px;box-shadow:0 16px 40px rgba(232,163,61,0.15);margin-top:32px}
+  .calc-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:24px}
+  .slider-box{background:var(--light);padding:18px 24px;border-radius:16px;border:1px solid var(--line);margin-bottom:24px}
+  .slider-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .slider-header b{font-size:18px;font-family:'Rubik',Arial,sans-serif}
+  .slider-val{font-size:22px;font-weight:800;color:var(--amber);font-family:'Rubik',Arial,sans-serif}
+  .custom-range{width:100%;height:8px;border-radius:4px;background:#C9DDD2;outline:none;-webkit-appearance:none;cursor:pointer}
+  .custom-range::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--amber);border:3px solid var(--card);box-shadow:0 2px 8px rgba(0,0,0,0.3);cursor:pointer;transition:transform .15s ease}
+  .custom-range::-webkit-slider-thumb:hover{transform:scale(1.2)}
+  .calc-results-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .res-box{background:var(--light);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+  .res-box.primary{background:var(--dark);color:var(--light);border-color:var(--dark)}
+  .res-box.primary .r-val{color:var(--amber)}
+  .res-box.primary .r-lbl{color:var(--soft)}
+  .r-lbl{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px}
+  .r-val{font-size:28px;font-weight:800;font-family:'Rubik',Arial,sans-serif;margin:4px 0}
+  .r-sub{font-size:12px;color:var(--muted);opacity:0.9}
+  .res-box.primary .r-sub{color:var(--soft)}
+
+  /* 3D Action Pills in Steps */
+  .step-3d-action{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--amber);background:rgba(232,163,61,0.12);padding:4px 10px;border-radius:6px;margin-top:8px;cursor:pointer;text-decoration:none;border:1px solid rgba(232,163,61,0.3);transition:all .2s ease}
+  .step-3d-action:hover{background:var(--amber);color:var(--dark);border-color:var(--amber)}
+
+  /* Cards */
+  .grid{display:grid;gap:16px}
+  @media(min-width:700px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;transition:transform .2s ease,box-shadow .2s ease}
+  .card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,0.06)}
+  .card p{color:var(--muted)}
+  .num{font-size:52px;font-weight:800;color:var(--amber);line-height:1;margin-bottom:10px;font-family:'Rubik',Arial,sans-serif}
+  .topA{border-top:6px solid var(--amber)} .topG{border-top:6px solid var(--green)} .topM{border-top:6px solid var(--muted)}
+
+  /* Flow */
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:22px}
+  .pill{background:var(--dark);color:var(--light);border-radius:999px;padding:10px 18px;font-weight:700;font-family:'Rubik',Arial,sans-serif;font-size:16px}
+  .arrow{color:var(--amber);font-weight:800;font-size:22px}
+
+  /* Buyer */
+  .statement{font-size:clamp(28px,7vw,54px);line-height:1.15;margin-bottom:30px}
+  .bar{border-left:4px solid var(--amber);padding-left:16px}
+  .bar h3{color:var(--light)}
+  .meter{margin-top:28px;background:var(--dark2);border-radius:16px;padding:18px}
+  .meter-row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px;color:var(--soft)}
+  .meter-row b{width:70px;color:var(--light);font-weight:700}
+  .meter-track{flex:1;height:14px;background:#0B241C;border-radius:8px;overflow:hidden}
+  .meter-fill{height:100%;background:var(--amber);border-radius:8px}
+  .meter-row i{font-style:normal;width:34px;text-align:right;color:var(--amber);font-weight:700}
+
+  /* Returns */
+  .ret{background:var(--light);border-radius:20px;padding:24px}
+  .ret .big{font-size:clamp(44px,12vw,72px);font-weight:800;line-height:1;color:var(--dark)}
+  .ret p{color:#3B4A43;font-weight:600;margin-top:6px}
+  .ret.darkcard{background:var(--dark)} .ret.darkcard .big{color:var(--amber)} .ret.darkcard p{color:var(--soft)}
+  .note{font-size:13px;margin-top:18px;color:var(--dark);opacity:.85}
+
+  /* Why */
+  .check{display:flex;align-items:flex-start;gap:14px;margin:14px 0;font-family:'Rubik',Arial,sans-serif;font-size:clamp(19px,4.8vw,28px);font-weight:500;color:var(--light)}
+  .tick{flex:none;width:30px;height:30px;border-radius:50%;background:var(--amber);display:grid;place-items:center;margin-top:2px}
+  .tag{margin-top:34px;font-size:clamp(26px,6.5vw,44px);color:var(--amber);line-height:1.15}
+  footer{background:var(--dark);color:var(--soft);text-align:center;padding:22px;font-size:13px;border-top:1px solid var(--dark2)}
+
+  /* Tables */
+  .tbl{width:100%;border-collapse:collapse;background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line);font-size:16px}
+  .tbl th{background:var(--dark);color:var(--light);text-align:left;padding:14px 16px;font-family:'Rubik',Arial,sans-serif;font-weight:500;font-size:15px}
+  .tbl td{padding:13px 16px;border-top:1px solid var(--line);vertical-align:top}
+  .tbl td.n{text-align:right;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+  .tbl tr.sum td{background:#F1EBDB;font-weight:800}
+  .tbl tr.hi td{background:var(--amber);color:var(--dark);font-weight:800;font-size:18px}
+  .tbl td.neg{color:#8A3B12}
+  .small{font-size:14px;color:var(--muted);margin-top:12px}
+  .dark .small{color:var(--soft)}
+  /* Steps */
+  .steps{list-style:none;display:grid;gap:12px;counter-reset:s}
+  .steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .steps li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--dark);color:var(--amber);display:grid;place-items:center;font-weight:800;font-family:'Rubik',Arial,sans-serif}
+  .steps b{display:block;font-family:'Rubik',Arial,sans-serif;font-weight:500;font-size:17px}
+  .steps span{color:var(--muted);font-size:15px}
+  @media(min-width:700px){.steps{grid-template-columns:1fr 1fr}}
+  /* Facts */
+  .fact .big{font-size:clamp(36px,9vw,56px);font-weight:800;color:var(--amber);line-height:1}
+  .fact p{margin-top:6px}
+  .gcard{background:var(--dark2);border-radius:18px;padding:20px}
+  .gcard h3{color:var(--light)}
+  .gcard p{color:var(--soft)}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.on{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+<style>
+.transform-studio .wrap{max-width:1440px}
+.studio-viewport-wrap,.hero-3d-card{background:radial-gradient(ellipse at center,#12382B 0%,#061611 100%)!important;border:1px solid rgba(201,221,210,0.25)!important;border-radius:24px!important;overflow:hidden!important;box-shadow:0 24px 70px rgba(0,0,0,0.6)!important}
+.studio-canvas-container{height:600px;position:relative}
+.studio-hud-top{position:relative!important;top:auto!important;left:auto!important;right:auto!important;padding:14px 20px!important;background:rgba(9,28,22,0.92)!important;backdrop-filter:blur(12px)!important;border-bottom:1px solid rgba(201,221,210,0.2)!important;display:flex!important;justify-content:space-between!important;align-items:center!important;flex-wrap:wrap!important;gap:12px!important}
+.hud-badge{background:rgba(18,54,43,0.85)!important;border:1px solid rgba(201,221,210,0.25)!important;color:#F6F2E8!important;border-radius:12px!important;padding:8px 14px!important;font-size:13px!important;font-weight:700!important;display:flex!important;align-items:center!important;gap:8px!important}
+.hud-badge .val{color:#FFB648!important;font-weight:800!important}
+.studio-view-modes{display:flex!important;gap:6px!important}
+.studio-hud-bottom{position:relative!important;bottom:auto!important;left:auto!important;right:auto!important;padding:20px!important;background:#091C16!important;border-top:1px solid rgba(201,221,210,0.18)!important}
+.telemetry-card,.controls-card{background:rgba(14,43,34,0.95)!important;border:1px solid rgba(201,221,210,0.25)!important;color:#F6F2E8!important;border-radius:18px!important;padding:18px 20px!important;box-shadow:0 12px 36px rgba(0,0,0,0.4)!important}
+.telemetry-title{color:#FFB648!important;font-size:18px!important;font-weight:700!important}
+.telemetry-stage-tag{background:rgba(232,163,61,0.2)!important;color:#FFB648!important;border:1px solid rgba(232,163,61,0.4)!important;font-size:11px!important;font-weight:800!important;padding:4px 8px!important;border-radius:6px!important}
+.telemetry-desc{color:#C9DDD2!important;font-size:15px!important;line-height:1.5!important}
+.t-metric{background:rgba(22,60,48,0.8)!important;border:1px solid rgba(201,221,210,0.15)!important;padding:8px 12px!important;border-radius:10px!important}
+.t-label{color:#8FA89B!important;font-size:11px!important;letter-spacing:0.5px!important}
+.t-value{color:#F6F2E8!important;font-size:16px!important;font-weight:800!important}
+.t-value.amber{color:#FFB648!important}
+.t-value.green{color:#4EFA90!important}
+.ctrl-btn,.mode-btn{background:rgba(23,63,51,0.9)!important;color:#F6F2E8!important;border:1px solid rgba(201,221,210,0.25)!important;padding:8px 14px!important;border-radius:10px!important;font-size:12px!important;font-weight:700!important;cursor:pointer!important;transition:all .2s ease!important}
+.ctrl-btn:hover,.ctrl-btn.active,.mode-btn:hover,.mode-btn.active{background:#E8A33D!important;color:#0F2E25!important;border-color:#E8A33D!important;font-weight:800!important}
+.investor-story{padding:24px!important;background:#0B231C!important;border-top:1px solid rgba(201,221,210,0.18)!important;color:#EDF5EC!important}
+.story-grid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:14px!important}
+.story-box{background:rgba(14,43,34,0.95)!important;border:1px solid rgba(201,221,210,0.25)!important;border-radius:14px!important;padding:18px!important;color:#F6F2E8!important}
+.story-box strong{color:#FFB648!important;display:block!important;margin-bottom:7px!important;font-size:16px!important}
+.story-box p{font-size:14px!important;color:#C9DDD2!important;line-height:1.45!important}
+.story-step{font:700 12px Rubik,Arial!important;color:#4EFA90!important;letter-spacing:2px!important;margin-bottom:8px!important}
+.story-note{font-size:12px!important;color:#8FA89B!important;margin-top:16px!important}
+.stage-step{flex:1;min-width:170px;background:rgba(18,48,39,0.7)!important;border:1px solid rgba(201,221,210,0.2)!important;border-radius:14px;padding:12px 14px;cursor:pointer;transition:all .25s ease;text-align:left;position:relative}
+.stage-step:hover{background:rgba(23,63,51,0.95)!important;border-color:#C9DDD2!important;transform:translateY(-2px)}
+.stage-step.active{background:rgba(23,63,51,1)!important;border-color:#E8A33D!important;box-shadow:0 0 20px rgba(232,163,61,0.35)!important}
+.stage-step.active::after{content:'';position:absolute;bottom:-1px;left:14px;right:14px;height:3px;background:#E8A33D;border-radius:3px}
+.stage-step .sname{color:#F6F2E8!important;font-size:14px;font-weight:700}
+.stage-step .snum{color:#E8A33D!important;font-size:11px;font-weight:800}
+.stage-step .ssub{color:#C9DDD2!important;font-size:11px}
+@media(max-width:700px){.story-grid{grid-template-columns:1fr!important}.studio-canvas-container{height:440px}.studio-hud-bottom{display:block}.controls-card{margin-top:14px}}
+</style><style>
+/* ===== Brand & watermark (Kumaresan Ramasamy) ===== */
+.brand-emboss{margin:18px 0 6px;display:inline-flex;flex-direction:column;gap:2px;padding:12px 20px;border-radius:14px;
+ background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(0,0,0,.25));
+ box-shadow:inset 1px 1px 0 rgba(255,255,255,.18),inset -2px -2px 0 rgba(0,0,0,.45),0 10px 30px rgba(0,0,0,.25);border:1px solid rgba(232,163,61,.35)}
+.brand-emboss small{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#C9DDD2;font-weight:700}
+.brand-emboss strong{font-family:'Rubik',Arial,sans-serif;font-size:clamp(22px,4.6vw,30px);font-weight:800;letter-spacing:1px;color:#E8A33D;
+ text-shadow:-1px -1px 0 rgba(255,236,200,.55),2px 2px 0 rgba(60,34,4,.85),3px 3px 8px rgba(0,0,0,.5)}
+.wm-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483000;background-repeat:repeat;opacity:1}
+.wm-inner{position:absolute;inset:0;pointer-events:none;z-index:50;background-repeat:repeat}
+.brand-corner{position:fixed;right:12px;bottom:12px;z-index:2147483001;pointer-events:none;background:rgba(7,22,15,.82);color:#E8A33D;
+ border:1px solid rgba(232,163,61,.5);border-radius:999px;padding:6px 14px;font:800 12px/1.2 Rubik,Arial,sans-serif;letter-spacing:1px;backdrop-filter:blur(4px)}
+.s-brand{position:absolute;right:12px;bottom:10px;z-index:51;font:800 13px Rubik,Arial,sans-serif;color:rgba(232,163,61,.9);letter-spacing:1px;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+@media(max-width:700px){.brand-corner{font-size:10px;padding:4px 10px;right:8px;bottom:8px}.s-brand{font-size:9px;bottom:6px;right:8px}}
+@media print{.wm-layer,.brand-corner{display:block!important}}
+</style>
+</head>
+<body>
+<!-- HERO SECTION WITH 3D MOTION STAGE -->
+<section class="dark hero">
+  <div class="wrap" style="width:100%">
+    <div class="hero-grid">
+      <!-- Hero Copy -->
+      <div class="hero-text">
+        <div class="eyebrow">Andhra Pradesh · Clean Energy · SATAT Initiative</div>
+        <h1>City Garbage<br>to <span class="highlight">Clean Gas</span></h1>
+        <p class="lead">We turn 160 tonnes of city waste daily into 5 tonnes of pure Compressed Bio-Gas (CBG) at 250 bar. Long-term government oil company purchase under the SATAT scheme.</p>
+        <div class="brand-emboss"><small>Project by</small><strong>Kumaresan Ramasamy</strong></div>
+        
+        <div class="hero-badges">
+          <div class="hbadge"><span class="dot"></span> 160 TPD Waste Input</div>
+          <div class="hbadge"><span class="dot"></span> 5,000 kg CBG / Day</div>
+          <div class="hbadge"><span class="dot"></span> 250 Bar Cascade Storage</div>
+          <div class="hbadge"><span class="dot"></span> &gt;96% Pure Methane (CH₄)</div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-amber" href="#transformation-3d">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Watch the Full Journey
+          </a>
+          <a class="btn btn-ghost" href="#plant-economics">
+            View Financial Model (18% ROI)
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero 3D Animated Motion Viewport -->
+      <div class="hero-3d-card" id="hero-3d-box">
+        <div class="hero-3d-hud">
+          <div class="live-pill"><span class="rec"></span> 3D Live Simulation · Waste to CBG</div>
+          <div class="drag-hint">⟲ Drag to rotate in 3D</div>
+        </div>
+        
+        <!-- Canvas for Three.js -->
+        <canvas id="hero-canvas" class="canvas-3d"></canvas>
+
+        <div class="hero-3d-controls">
+          <div class="cam-pills">
+            <button class="cam-btn active" onclick="setHeroCameraView('overview', this)">Plant Overview</button>
+            <button class="cam-btn" onclick="setHeroCameraView('digester', this)">Digester Dome</button>
+            <button class="cam-btn" onclick="setHeroCameraView('cascade', this)">250-Bar Cascades</button>
+          </div>
+          <button class="cam-btn" id="hero-flow-btn" onclick="toggleHeroParticleSpeed(this)">Flow: 1x</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE PROBLEM -->
+<section id="problem">
+  <div class="wrap reveal">
+    <div class="eyebrow">The problem</div>
+    <h2>Every city has the same two problems</h2>
+    <div class="grid g2">
+      <div class="card"><div class="num">1</div><h3>Garbage keeps piling up</h3><p>Dump yards overflow. Burning, smell and disease hurt people living nearby, and the city pays to manage it.</p></div>
+      <div class="card"><div class="num">2</div><h3>India buys gas from abroad</h3><p>Much of the gas for our vehicles and kitchens is imported, and its price rises whenever world markets do.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR IDEA -->
+<section style="padding-top:0">
+  <div class="wrap reveal">
+    <div class="eyebrow">Our idea</div>
+    <h2>One plant, three products</h2>
+    <div class="flow">
+      <span class="pill">City garbage</span>
+      <span class="arrow">→</span>
+      <span class="pill">Our plant</span>
+      <span class="arrow">→</span>
+      <span class="pill" style="background:var(--amber);color:var(--dark)">3 things to sell</span>
+    </div>
+    <div class="grid g3">
+      <div class="card topA">
+        <h3>Clean gas (CBG)</h3>
+        <p>Chemically identical to fossil CNG (&gt;96% CH₄, 250 bar). Sold to government oil companies (HPCL, BPCL, IOCL) under long-term purchase agreements.</p>
+        <a class="step-3d-action" href="#transformation-3d" onclick="selectStudioStage(4)">Inspect in 3D &rarr;</a>
+      </div>
+      <div class="card topG">
+        <h3>Organic manure (FOM)</h3>
+        <p>Fermented organic compost and liquid bio-fertilizer sold directly to farmers. Replaces chemical fertilizers and restores soil carbon.</p>
+        <a class="step-3d-action" href="#transformation-3d" onclick="selectStudioStage(2)">Inspect in 3D &rarr;</a>
+      </div>
+      <div class="card topM">
+        <h3>Plastic and metal</h3>
+        <p>Ferrous metals, aluminium cans, and dry plastics separated automatically by magnetic pulleys and air blowers, sold to recyclers.</p>
+        <a class="step-3d-action" href="#transformation-3d" onclick="selectStudioStage(1)">Inspect in 3D &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEDICATED INTERACTIVE 3D TRANSFORMATION STUDIO -->
+<!-- ===== STORY ANIMATION: WASTE TO WEALTH (replaces 3D studio) ===== -->
+<section id="transformation-3d" class="story-sec">
+<style>
+.story-sec{background:#07160F;color:#F6F2E8;padding:56px 0 48px}
+.story-sec .s-wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.story-sec .s-eyebrow{font-size:13px;font-weight:700;letter-spacing:3px;color:#E8A33D;text-transform:uppercase;margin-bottom:10px}
+.story-sec h2{font-family:'Rubik',Arial,sans-serif;font-size:clamp(26px,5.6vw,44px);line-height:1.15;margin-bottom:10px;color:#F6F2E8}
+.story-sec .s-lead{color:#C9DDD2;font-size:17px;max-width:760px;margin-bottom:22px}
+.s-stage{position:relative;border-radius:22px;overflow:hidden;background:#0B241C;box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 0 0 1px rgba(232,163,61,.18)}
+.s-stage svg{display:block;width:100%;height:auto}
+.s-badge{position:absolute;top:12px;left:12px;background:rgba(7,22,15,.78);backdrop-filter:blur(6px);border:1px solid rgba(232,163,61,.35);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:#E8A33D;letter-spacing:1px}
+.s-chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 4px;scrollbar-width:none}
+.s-chips::-webkit-scrollbar{display:none}
+.s-chip{flex:none;border:1px solid #2C5244;background:#0F2E25;color:#C9DDD2;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .25s}
+.s-chip.on{background:#E8A33D;color:#0F2E25;border-color:#E8A33D;transform:translateY(-1px)}
+.s-chip.done{color:#F6F2E8;border-color:#3E8C66}
+.s-caption{min-height:92px;margin-top:10px;background:#0F2E25;border-radius:18px;padding:16px 18px;border-left:5px solid #E8A33D}
+.s-caption b{display:block;font-family:'Rubik',Arial,sans-serif;font-size:20px;color:#F6F2E8;margin-bottom:4px}
+.s-caption span{color:#C9DDD2;font-size:16px}
+.s-bar{height:5px;background:#173F33;border-radius:5px;margin-top:12px;overflow:hidden}
+.s-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3E8C66,#E8A33D)}
+.s-ctrls{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.s-btn{background:#173F33;color:#F6F2E8;border:1px solid #2C5244;border-radius:12px;padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+.s-btn:hover{border-color:#E8A33D}
+.s-hint{font-size:13px;color:#8FB3A3;margin-left:auto}
+.s-streams{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}
+@media(max-width:760px){.s-streams{grid-template-columns:repeat(2,1fr)}.s-streams .st:last-child{grid-column:span 2}.s-hint{margin-left:0;width:100%}}
+.st{background:#0F2E25;border:1px solid #1F4638;border-radius:16px;padding:14px;opacity:.35;transform:scale(.97);transition:all .5s}
+.st.lit{opacity:1;transform:scale(1);border-color:#E8A33D;box-shadow:0 0 0 3px rgba(232,163,61,.12)}
+.st .ic{font-size:12px;font-weight:800;letter-spacing:1px;color:#E8A33D;text-transform:uppercase}
+.st b{display:block;font-family:'Rubik',Arial,sans-serif;font-size:18px;margin:4px 0 2px;color:#F6F2E8}
+.st span{font-size:13px;color:#C9DDD2}
+.s-note{font-size:12px;color:#8FB3A3;margin-top:12px}
+@media(max-width:700px){.s-badge{top:8px;left:8px;padding:3px 9px;font-size:10px}.s-stage{border-radius:16px}}
+</style>
+<div class="s-wrap">
+  <div class="s-eyebrow">Watch the whole journey · about 55 seconds</div>
+  <h2>From waste to wealth: five ways one plant earns</h2>
+  <p class="s-lead">Farm waste, city garbage and hotel food waste come in. Machines pull out plastic, metal and cloth to sell. What’s left makes gas for the oil companies, and the last residue becomes bio-manure for farmers.</p>
+
+  <div class="s-stage" id="s-stage">
+    <svg id="s-svg" viewBox="0 0 1200 675" role="img" aria-label="Animated story: three kinds of waste arrive, machines sort out plastic, metal and cloth, the digester makes gas, gas is purified and filled into cylinders, delivered to an oil company outlet, and the residue becomes bio-manure for farms.">
+      <defs>
+        <linearGradient id="s-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B2A20"/><stop offset="1" stop-color="#143B2E"/></linearGradient>
+        <linearGradient id="s-steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6F8291"/><stop offset=".45" stop-color="#E9EEF1"/><stop offset="1" stop-color="#8495A3"/></linearGradient>
+        <linearGradient id="s-dome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1D5A46"/><stop offset=".5" stop-color="#2F7D62"/><stop offset="1" stop-color="#174B3A"/></linearGradient>
+        <linearGradient id="s-gas" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2FB5E8"/><stop offset="1" stop-color="#9BE4FF"/></linearGradient>
+        <radialGradient id="s-glow"><stop offset="0" stop-color="#E8A33D" stop-opacity=".9"/><stop offset="1" stop-color="#E8A33D" stop-opacity="0"/></radialGradient>
+        <filter id="s-soft"><feGaussianBlur stdDeviation="6"/></filter>
+        <clipPath id="s-tankclip"><path d="M2700 560V390Q2850 250 3000 390V560Z"/></clipPath>
+      </defs>
+      <g id="s-world"></g>
+      <g id="s-overlay"></g>
+    </svg>
+    <div class="s-badge" id="s-badge">STEP 1 OF 7</div>
+    <div class="wm-inner" id="wm-stage"></div>
+    <div class="s-brand">© Kumaresan Ramasamy</div>
+  </div>
+
+  <div class="s-chips" id="s-chips"></div>
+  <div class="s-caption" id="s-caption"><b></b><span></span></div>
+  <div class="s-bar"><i id="s-prog"></i></div>
+  <div class="s-ctrls">
+    <button class="s-btn" id="s-play" type="button">❚❚ Pause</button>
+    <button class="s-btn" id="s-replay" type="button">↻ Replay</button>
+    <button class="s-btn" id="s-full" type="button">⤢ Full screen</button>
+    <span class="s-hint">Tap any step to jump · turn your phone sideways for a bigger view</span>
+  </div>
+
+  <div class="s-streams" id="s-streams">
+    <div class="st" data-k="plastic"><div class="ic">Income 1</div><b>Plastic</b><span>Sold to recyclers</span></div>
+    <div class="st" data-k="metal"><div class="ic">Income 2</div><b>Metal</b><span>Iron &amp; aluminium to scrap buyers</span></div>
+    <div class="st" data-k="cloth"><div class="ic">Income 3</div><b>Cloth &amp; paper</b><span>Made into fuel (RDF) for cement plants</span></div>
+    <div class="st" data-k="gas"><div class="ic">Income 4</div><b>Clean gas</b><span>Oil companies buy every kg</span></div>
+    <div class="st" data-k="manure"><div class="ic">Income 5</div><b>Bio-manure</b><span>Sold to farmers</span></div>
+  </div>
+  <p class="s-note">Animation is a simplified illustration of the process, not a scale drawing. Recyclable, fuel and manure sales depend on quality and local buyers.</p>
+</div>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  var svg=document.getElementById('s-svg'); if(!svg) return;
+  var W=document.getElementById('s-world'), O=document.getElementById('s-overlay');
+  function el(tag,attrs,parent,text){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;(parent||W).appendChild(e);return e;}
+  function g(parent,attrs){return el('g',attrs||{},parent);}
+  function lbl(x,y,t,size,fill,anchor,weight,parent){return el('text',{x:x,y:y,'font-size':size||26,fill:fill||'#F6F2E8','text-anchor':anchor||'middle','font-weight':weight||700,'font-family':"Rubik, Arial, sans-serif"},parent,t);}
+  function clamp(v,a,b){return v<a?a:v>b?b:v;}
+  function ease(p){p=clamp(p,0,1);return p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;}
+  function prog(t,a,b){return clamp((t-a)/(b-a),0,1);}
+  function lerp(a,b,p){return a+(b-a)*p;}
+
+  /* ---------- CHAPTERS ---------- */
+  var CH=[
+    {t:0,  name:'1 · Waste arrives', title:'Three kinds of waste arrive', text:'Farm waste, city garbage and hotel & market food waste are delivered to our gate every day.'},
+    {t:8,  name:'2 · Machines sort', title:'Machines sort the mixed waste', text:'Cloth is picked out, magnets pull metal, air blows away plastic, and a screen removes glass and stones. Each pile is sold separately.'},
+    {t:18, name:'3 · Gas is made', title:'The digester makes gas', text:'Only the wet food-type waste goes in. Microbes break it down without air and release biogas, like a giant stomach.'},
+    {t:24, name:'4 · Clean & fill', title:'Gas is cleaned and filled into cylinders', text:'Purifiers remove CO₂, water and smell. Methane rises to about 96%, and compressors fill cylinder racks at 250 bar.'},
+    {t:32, name:'5 · Sold to oil companies', title:'Delivered to the oil company outlet', text:'The cylinder truck goes to a CNG outlet. Government oil companies buy every kilogram at a fixed price.'},
+    {t:37, name:'6 · Bio-manure', title:'The leftover becomes bio-manure', text:'Nothing is wasted. The residue from the digester is pressed and bagged as organic manure, and goes back to farms.'},
+    {t:45, name:'7 · Five incomes', title:'One plant. Five ways to earn.', text:'Plastic, metal, cloth-to-fuel, clean gas and bio-manure. And the farms send their crop waste back to us.'}
+  ];
+  var TOTAL=54;
+
+  /* ---------- STATIC WORLD ---------- */
+  el('rect',{x:-200,y:0,width:6400,height:675,fill:'url(#s-sky)'});
+  for(var i=0;i<60;i++){el('circle',{cx:(i*397)%6200,cy:20+(i*53)%170,r:(i%3)+1,fill:'#C9DDD2',opacity:.25});}
+  el('rect',{x:-200,y:575,width:6400,height:100,fill:'#0A1D16'});
+  el('rect',{x:-200,y:575,width:6400,height:4,fill:'#E8A33D',opacity:.35});
+  // zone titles
+  var zones=[[600,'1 · INTAKE YARD'],[1850,'2 · SORTING HALL'],[2850,'3 · DIGESTER'],[3600,'4 · CLEAN & FILL'],[4300,'5 · DELIVERY'],[5300,'6 · BIO-MANURE']];
+  zones.forEach(function(z){lbl(z[0],60,z[1],26,'#E8A33D','middle',800);});
+
+  // --- intake lanes
+  var lanes=[{y:240,name:'Farm waste',c:'#7FB24A'},{y:397,name:'City garbage',c:'#9AA7B2'},{y:553,name:'Hotels & markets',c:'#E8A33D'}];
+  lanes.forEach(function(L){el('rect',{x:-200,y:L.y+6,width:1000,height:10,fill:'#173F33',rx:5});});
+  // hopper
+  el('path',{d:'M1000 300H1190L1140 470H1050Z',fill:'url(#s-steel)',stroke:'#4A5A52','stroke-width':3});
+  el('rect',{x:1040,y:470,width:110,height:30,fill:'#5D6E7A'});
+  lbl(1095,288,'Receiving hopper',22,'#C9DDD2');
+
+  // --- trucks
+  function truck(kind){
+    var t=g(W);
+    if(kind==='farm'){ // tractor + trailer
+      el('rect',{x:-210,y:-70,width:200,height:60,rx:6,fill:'#5C7F33'},t);
+      for(var b=0;b<4;b++)el('rect',{x:-200+b*48,y:-110,width:44,height:40,rx:6,fill:'#E1C35A',stroke:'#B8962F','stroke-width':2},t);
+      el('rect',{x:-10,y:-30,width:20,height:6,fill:'#3B4A43'},t);
+      el('rect',{x:10,y:-95,width:80,height:85,rx:10,fill:'#3E8C66'},t);
+      el('rect',{x:30,y:-85,width:45,height:35,rx:4,fill:'#9FD3E6'},t);
+      el('circle',{cx:-160,cy:-8,r:20,fill:'#1B2420'},t);el('circle',{cx:-60,cy:-8,r:20,fill:'#1B2420'},t);
+      el('circle',{cx:70,cy:-14,r:26,fill:'#1B2420'},t);el('circle',{cx:70,cy:-14,r:10,fill:'#E8A33D'},t);
+    } else if(kind==='city'){ // garbage compactor
+      el('rect',{x:-220,y:-115,width:220,height:100,rx:10,fill:'#5F6F7B'},t);
+      el('path',{d:'M-220 -115H-180V-15H-220Z',fill:'#4A5864'},t);
+      var cols=['#4AA3DF','#D9534F','#F2C94C','#8E6C4A','#7FB24A','#C9DDD2'];
+      for(var b=0;b<10;b++)el('rect',{x:-200+(b%5)*38,y:-138+Math.floor(b/5)*14,width:22,height:14,rx:3,fill:cols[b%6]},t);
+      el('rect',{x:0,y:-95,width:85,height:80,rx:10,fill:'#E8A33D'},t);
+      el('rect',{x:20,y:-85,width:50,height:32,rx:4,fill:'#9FD3E6'},t);
+      lbl(-110,-55,'CITY',22,'#F6F2E8','middle',800,t);
+      [-170,-60,55].forEach(function(x){el('circle',{cx:x,cy:-10,r:20,fill:'#1B2420'},t);el('circle',{cx:x,cy:-10,r:8,fill:'#9AA7B2'},t);});
+    } else { // hotel van
+      el('rect',{x:-190,y:-100,width:190,height:85,rx:10,fill:'#F6F2E8'},t);
+      for(var b=0;b<3;b++){el('rect',{x:-175+b*58,y:-145,width:46,height:48,rx:6,fill:'#3E8C66'},t);el('rect',{x:-175+b*58,y:-150,width:46,height:10,rx:4,fill:'#2C6B4E'},t);}
+      lbl(-95,-48,'FOOD WASTE',18,'#0F2E25','middle',800,t);
+      el('path',{d:'M0 -90H55L85 -55V-15H0Z',fill:'#D9882A'},t);
+      el('path',{d:'M10 -82H50L72 -58H10Z',fill:'#9FD3E6'},t);
+      [-145,-40,55].forEach(function(x){el('circle',{cx:x,cy:-10,r:19,fill:'#1B2420'},t);});
+    }
+    return t;
+  }
+  var trucks=[{k:'farm',L:0,t0:0.3,end:860},{k:'city',L:1,t0:0.9,end:860},{k:'hotel',L:2,t0:1.5,end:860}];
+  trucks.forEach(function(T){T.g=truck(T.k);T.lab=lbl(0,0,lanes[T.L].name,24,lanes[T.L].c,'start',800);});
+  // dump particles
+  var dumps=[];
+  var dumpCols={farm:['#E1C35A','#C9A63F','#7FB24A'],city:['#4AA3DF','#D9534F','#F2C94C','#8E6C4A','#C9DDD2'],hotel:['#6E8B3D','#8E6C4A','#A7C957']};
+  trucks.forEach(function(T,ti){for(var j=0;j<14;j++){var cs=dumpCols[T.k];dumps.push({T:T,el:el('circle',{r:7+(j%3)*2,fill:cs[j%cs.length],opacity:0}),d:3.6+ti*0.45+j*0.16,ox:(j%5)*14});}});
+
+  // --- conveyor
+  el('rect',{x:1150,y:500,width:1380,height:26,rx:13,fill:'#2B3A35',stroke:'#4A5A52','stroke-width':3});
+  var belt=el('line',{x1:1162,y1:513,x2:2518,y2:513,stroke:'#6B7C75','stroke-width':6,'stroke-dasharray':'18 22'});
+  for(var x=1170;x<2530;x+=60)el('circle',{cx:x,cy:536,r:9,fill:'#1B2420',stroke:'#6B7C75','stroke-width':2});
+  for(var x=1200;x<2530;x+=220)el('rect',{x:x,y:540,width:10,height:35,fill:'#3B4A43'});
+  // machines + bins
+  var M={
+    cloth:{x:1420,name:'Hand-picking',bin:'Cloth & paper',sub:'→ fuel (RDF)',c:'#C77DFF',sale:true},
+    metal:{x:1730,name:'Magnet',bin:'Metal',sub:'→ scrap buyers',c:'#9AA7B2',sale:true},
+    plastic:{x:2040,name:'Air blower',bin:'Plastic',sub:'→ recyclers',c:'#4AA3DF',sale:true},
+    glass:{x:2310,name:'Screen',bin:'Glass & stones',sub:'→ safe disposal',c:'#6B7C75',sale:false}
+  };
+  var machineG={};
+  Object.keys(M).forEach(function(k){var m=M[k];var mg=g(W);machineG[k]=mg;
+    // bin
+    el('path',{d:'M'+(m.x-75)+' 250H'+(m.x+75)+'L'+(m.x+62)+' 370H'+(m.x-62)+'Z',fill:'#123528',stroke:m.c,'stroke-width':4},mg);
+    m.fill=el('rect',{x:m.x-60,y:370,width:120,height:0,fill:m.c,opacity:.85},mg);
+    lbl(m.x,232,m.bin,24,m.c,'middle',800,mg);
+    lbl(m.x,396,m.sub,19,'#C9DDD2','middle',600,mg);
+    // machine head
+    el('rect',{x:m.x-55,y:420,width:110,height:44,rx:10,fill:'#244A3D',stroke:'#3E8C66','stroke-width':3},mg);
+    lbl(m.x,449,m.name,17,'#F6F2E8','middle',700,mg);
+    el('rect',{x:m.x-6,y:464,width:12,height:30,fill:'#3E8C66'},mg);
+    m.glow=el('circle',{cx:m.x,cy:440,r:70,fill:'url(#s-glow)',opacity:0},mg);
+    m.count=0;
+  });
+  // pulper
+  el('rect',{x:2470,y:430,width:110,height:90,rx:12,fill:'#3E8C66'});
+  lbl(2525,418,'Pulper & press',20,'#C9DDD2');
+  el('path',{d:'M2580 470H2640V420H2700',fill:'none',stroke:'#6E8B3D','stroke-width':16,'stroke-linecap':'round'});
+  var slurryFlow=el('path',{d:'M2580 470H2640V420H2700',fill:'none',stroke:'#A7C957','stroke-width':6,'stroke-dasharray':'10 14','stroke-linecap':'round'});
+
+  // items on belt
+  var pattern=['organic','plastic','organic','metal','cloth','organic','plastic','glass','organic','organic','metal','plastic','cloth','organic','plastic','organic','metal','glass','organic','plastic','cloth','organic','organic','metal','plastic','organic'];
+  var items=[];
+  function drawItem(type){var ig=g(W,{opacity:0});
+    if(type==='organic'){el('ellipse',{cx:0,cy:0,rx:14,ry:10,fill:'#6E8B3D'},ig);el('circle',{cx:-5,cy:-4,r:4,fill:'#A7C957'},ig);}
+    else if(type==='plastic'){el('rect',{x:-7,y:-22,width:14,height:30,rx:5,fill:'#4AA3DF',opacity:.95},ig);el('rect',{x:-4,y:-28,width:8,height:7,fill:'#1E6FA8'},ig);}
+    else if(type==='metal'){el('rect',{x:-10,y:-16,width:20,height:24,rx:3,fill:'url(#s-steel)'},ig);el('rect',{x:-10,y:-6,width:20,height:6,fill:'#D9534F'},ig);}
+    else if(type==='cloth'){el('path',{d:'M-18 6Q-10 -16 2 -6Q12 -18 18 6Z',fill:'#C77DFF'},ig);}
+    else {el('path',{d:'M-12 6L-6 -12L10 -8L14 6Z',fill:'#8A9A93'},ig);}
+    return ig;}
+  pattern.forEach(function(p,i){items.push({type:p,ts:8.6+i*0.34,g:drawItem(p)});});
+  var SPEED=175,X0=1180;
+
+  // --- digester
+  el('path',{d:'M2700 560V390Q2850 250 3000 390V560Z',fill:'url(#s-dome)',stroke:'#3E8C66','stroke-width':4});
+  var tankG=g(W,{'clip-path':'url(#s-tankclip)'});
+  var slurry=el('rect',{x:2700,y:560,width:300,height:0,fill:'#4C5F2A',opacity:.9},tankG);
+  var bubbles=[];for(var b=0;b<22;b++){bubbles.push({el:el('circle',{cx:2720+(b*37)%260,cy:560,r:4+(b%4)*2,fill:'#9BE4FF',opacity:0},tankG),o:b*0.23,x:2720+(b*37)%260});}
+  var dome=el('path',{d:'M2690 392Q2850 230 3010 392',fill:'none',stroke:'#E8A33D','stroke-width':6,'stroke-linecap':'round'});
+  lbl(2850,610,'Digester',26,'#F6F2E8','middle',800);
+  lbl(2850,640,'microbes · no air · 30 days',18,'#C9DDD2','middle',600);
+  // gas pipe dome -> purifier
+  el('path',{d:'M2850 300V180H3280V250',fill:'none',stroke:'#2C5244','stroke-width':18,'stroke-linejoin':'round'});
+  var gasFlow1=el('path',{d:'M2850 300V180H3280V250',fill:'none',stroke:'#7FD8F5','stroke-width':6,'stroke-dasharray':'12 16','stroke-linejoin':'round',opacity:0});
+  lbl(3065,165,'raw biogas (≈60% methane)',19,'#9BE4FF','middle',600);
+  // digestate pipe to manure
+  el('path',{d:'M2950 560V625H4760V560',fill:'none',stroke:'#3B2E1E','stroke-width':16,'stroke-linejoin':'round'});
+  var digFlow=el('path',{d:'M2950 560V625H4760V560',fill:'none',stroke:'#B07A3E','stroke-width':6,'stroke-dasharray':'12 18','stroke-linejoin':'round',opacity:0});
+  lbl(3870,655,'leftover (digestate) → manure section',18,'#C9A27A','middle',600);
+
+  // --- purifier + compressor + cylinders
+  [3250,3320].forEach(function(x){el('rect',{x:x-26,y:250,width:52,height:310,rx:26,fill:'url(#s-steel)',stroke:'#788B99','stroke-width':2});});
+  lbl(3285,600,'Purifier',24,'#F6F2E8','middle',800);
+  var ch4Box=el('rect',{x:3200,y:200,width:170,height:38,rx:10,fill:'#0F2E25',stroke:'#2FB5E8','stroke-width':2});
+  var ch4Txt=lbl(3285,227,'CH₄ 60%',22,'#9BE4FF','middle',800);
+  el('path',{d:'M3346 400H3420',stroke:'#2C5244','stroke-width':16,fill:'none'});
+  var gasFlow2=el('path',{d:'M3346 400H3420',stroke:'#7FD8F5','stroke-width':6,fill:'none','stroke-dasharray':'10 12',opacity:0});
+  el('rect',{x:3420,y:430,width:150,height:130,rx:14,fill:'#244A3D',stroke:'#3E8C66','stroke-width':3});
+  lbl(3495,600,'Compressor',24,'#F6F2E8','middle',800);
+  el('circle',{cx:3495,cy:470,r:30,fill:'#F6F2E8'});
+  var needle=el('line',{x1:3495,y1:470,x2:3495,y2:446,stroke:'#D9534F','stroke-width':4,'stroke-linecap':'round'});
+  var barTxt=lbl(3495,530,'0 bar',20,'#E8A33D','middle',800);
+  el('path',{d:'M3570 470H3610',stroke:'#2C5244','stroke-width':14,fill:'none'});
+  var cyl=[];for(var c=0;c<6;c++){var cx=3630+c*56;el('rect',{x:cx,y:330,width:42,height:230,rx:21,fill:'#1B2E28',stroke:'#788B99','stroke-width':3});var f=el('rect',{x:cx+5,y:555,width:32,height:0,rx:16,fill:'url(#s-gas)'});cyl.push(f);}
+  lbl(3770,310,'Cylinder rack · 250 bar',22,'#9BE4FF','middle',800);
+  lbl(3770,600,'Filling',24,'#F6F2E8','middle',800);
+
+  // --- delivery truck + CNG station
+  var ctr=g(W);
+  el('rect',{x:-260,y:-110,width:250,height:85,rx:8,fill:'#244A3D'},ctr);
+  for(var c=0;c<7;c++)el('rect',{x:-250+c*34,y:-104,width:28,height:73,rx:13,fill:'url(#s-gas)'},ctr);
+  el('rect',{x:0,y:-100,width:90,height:85,rx:10,fill:'#E8A33D'},ctr);
+  el('rect',{x:20,y:-90,width:52,height:32,rx:4,fill:'#9FD3E6'},ctr);
+  [-215,-110,55].forEach(function(x){el('circle',{cx:x,cy:-12,r:21,fill:'#1B2420'},ctr);el('circle',{cx:x,cy:-12,r:8,fill:'#9AA7B2'},ctr);});
+  // station
+  el('rect',{x:4440,y:250,width:300,height:30,rx:6,fill:'#E8A33D'});
+  el('rect',{x:4460,y:280,width:16,height:295,fill:'#C9DDD2'});el('rect',{x:4704,y:280,width:16,height:295,fill:'#C9DDD2'});
+  el('rect',{x:4560,y:430,width:70,height:145,rx:8,fill:'#F6F2E8'});el('rect',{x:4575,y:450,width:40,height:30,rx:4,fill:'#3E8C66'});
+  lbl(4590,272,'CNG OUTLET',22,'#0F2E25','middle',800);
+  lbl(4590,225,'Oil company buys every kg',22,'#F6F2E8','middle',700);
+
+  // --- manure
+  el('rect',{x:4760,y:470,width:140,height:100,rx:12,fill:'#5E4528',stroke:'#B07A3E','stroke-width':3});
+  lbl(4830,455,'Press & dry',22,'#C9A27A');
+  var bags=[];var bagPos=[[4940,535],[5000,535],[5060,535],[4970,490],[5030,490],[5000,445]];
+  bagPos.forEach(function(p){var bg=g(W,{opacity:0});el('rect',{x:p[0]-26,y:p[1]-22,width:52,height:44,rx:9,fill:'#D5BD91',stroke:'#A78B5B','stroke-width':2},bg);lbl(p[0],p[1]+6,'BIO',14,'#5E4528','middle',800,bg);bags.push(bg);});
+  lbl(5000,400,'Bio-manure bags',22,'#E1C35A','middle',800);
+  // field
+  el('rect',{x:5420,y:520,width:560,height:55,rx:10,fill:'#3B2E1E'});
+  var crops=[];for(var c=0;c<12;c++){var cx=5450+c*45;var cg=g(W,{transform:'translate('+cx+' 520) scale(1 0.1)'});el('path',{d:'M0 0V-70M0 -40Q-18 -55 -24 -72M0 -30Q18 -46 26 -64',stroke:'#7FB24A','stroke-width':5,fill:'none','stroke-linecap':'round'},cg);el('ellipse',{cx:0,cy:-76,rx:7,ry:13,fill:'#E1C35A'},cg);crops.push({g:cg,x:cx});}
+  lbl(5700,470,'Farm',26,'#7FB24A','middle',800);
+  var loopTxt=lbl(5700,200,'↺ crop waste comes back to the plant',24,'#E8A33D','middle',800);loopTxt.setAttribute('opacity',0);
+  // tractor
+  var trac=g(W);
+  el('rect',{x:-150,y:-60,width:140,height:45,rx:6,fill:'#5C7F33'},trac);
+  for(var b=0;b<3;b++)el('rect',{x:-140+b*44,y:-92,width:40,height:32,rx:7,fill:'#D5BD91',stroke:'#A78B5B','stroke-width':2},trac);
+  el('rect',{x:0,y:-85,width:70,height:75,rx:10,fill:'#3E8C66'},trac);
+  el('circle',{cx:-110,cy:-8,r:16,fill:'#1B2420'},trac);el('circle',{cx:50,cy:-14,r:24,fill:'#1B2420'},trac);el('circle',{cx:50,cy:-14,r:9,fill:'#E8A33D'},trac);
+
+  // coin pops
+  var coins=[];
+  function coin(x,y,t,txt){var cg=g(W,{opacity:0});el('circle',{cx:0,cy:0,r:30,fill:'#E8A33D',stroke:'#FFE2A8','stroke-width':3},cg);lbl(0,10,'₹',30,'#0F2E25','middle',800,cg);lbl(0,-44,txt,22,'#FFE2A8','middle',800,cg);coins.push({g:cg,x:x,y:y,t:t});}
+  coin(4590,180,35.4,'+ gas sales');coin(5000,360,40.6,'+ manure sales');
+
+  /* ---------- FINALE OVERLAY ---------- */
+  var fin=g(O,{opacity:0});
+  el('rect',{x:0,y:170,width:1200,height:505,fill:'#07160F',opacity:.92},fin);
+  lbl(600,240,'One plant. Five ways to earn.',44,'#F6F2E8','middle',800,fin);
+  var cards=[['Plastic','to recyclers','#4AA3DF'],['Metal','to scrap buyers','#9AA7B2'],['Cloth & paper','fuel for cement','#C77DFF'],['Clean gas','≈ ₹11.6 cr a year','#2FB5E8'],['Bio-manure','≈ ₹1.3 cr a year','#E1C35A']];
+  var cardG=[];
+  cards.forEach(function(c,i){var cx=40+i*228;var cg=g(fin,{opacity:0});
+    el('rect',{x:cx,y:290,width:208,height:230,rx:20,fill:'#0F2E25',stroke:c[2],'stroke-width':3},cg);
+    el('circle',{cx:cx+104,cy:350,r:34,fill:c[2]},cg);lbl(cx+104,362,String(i+1),32,'#07160F','middle',800,cg);
+    lbl(cx+104,430,c[0],26,'#F6F2E8','middle',800,cg);lbl(cx+104,468,c[1],19,'#C9DDD2','middle',600,cg);cardG.push(cg);});
+  lbl(600,580,'Gas and manure figures: normal year at 90% capacity (estimate).',18,'#8FB3A3','middle',600,fin);
+  lbl(600,622,'Clean city · Clean fuel · Steady returns',28,'#E8A33D','middle',800,fin);
+
+  /* ---------- CAMERA ---------- */
+  var camKeys=[[0,0],[7.6,0],[9.2,1130],[17.6,1360],[19.2,2420],[23.6,2440],[25.2,3110],[31.4,3150],[33,3800],[36.4,4060],[38,4660],[44.4,4860]];
+  var camKeysM=[[0,0],[2,0],[3.6,330],[7.6,380],[9.2,1080],[17.6,1880],[19.2,2440],[23.6,2470],[25.2,3180],[31.4,3260],[33,3930],[36.4,4000],[38,4720],[41,4760],[44.4,5180]];
+  var isMob=null;
+  function camX(t){var K=isMob?camKeysM:camKeys;if(t<=K[0][0])return K[0][1];for(var i=1;i<K.length;i++){if(t<=K[i][0]){var a=K[i-1],b=K[i];return lerp(a[1],b[1],ease((t-a[0])/(b[0]-a[0])));}}return K[K.length-1][1];}
+
+  /* ---------- UI ---------- */
+  var chips=document.getElementById('s-chips'),cap=document.getElementById('s-caption'),badge=document.getElementById('s-badge'),progEl=document.getElementById('s-prog');
+  CH.forEach(function(c,i){var b=document.createElement('button');b.className='s-chip';b.type='button';b.textContent=c.name;b.onclick=function(){jump(i);};chips.appendChild(b);c.btn=b;});
+  var streams={};document.querySelectorAll('#s-streams .st').forEach(function(s){streams[s.getAttribute('data-k')]=s;});
+  var curCh=-1;
+
+  var T=0,playing=true,last=null,visible=false;
+  function jump(i){T=CH[i].t+0.01;resetDerived();if(!playing)toggle();render();}
+  function resetDerived(){Object.keys(M).forEach(function(k){M[k].count=0;});}
+
+  function render(){
+    var t=T;
+    // camera
+    var s=1,tx,ty=0;
+    var zoom=ease(prog(t,45,47.5));
+    var mob=window.innerWidth<700; if(mob!==isMob){isMob=mob;svg.setAttribute('viewBox',mob?'0 0 1200 800':'0 0 1200 675');}
+    var cx=camX(t); var Z=mob?1.45:1;
+    s=lerp(Z,0.2,zoom); tx=-lerp(cx,0,zoom)*s; ty=lerp(mob?-145:0,mob?30:4,zoom);
+    W.setAttribute('transform','translate('+tx.toFixed(1)+' '+ty.toFixed(1)+') scale('+s.toFixed(4)+')');
+
+    // trucks
+    trucks.forEach(function(Tk,i){var p=ease(prog(t,Tk.t0,Tk.t0+2.6));var x=lerp(-500,Tk.end,p);var y=lanes[Tk.L].y;
+      var bob=p<1?Math.sin(t*18+i)*1.5:0;
+      var tilt=t>Tk.t0+3?Math.min(1,(t-Tk.t0-3)/0.6)*(t<7.5?1:Math.max(0,1-(t-7.5)/0.6)):0;
+      Tk.g.setAttribute('transform','translate('+x+' '+(y+bob)+') rotate('+(-tilt*6)+' 0 0) scale(.78)');
+      Tk.lab.setAttribute('x',x-172);Tk.lab.setAttribute('y',y-118);Tk.lab.setAttribute('opacity',p);});
+    dumps.forEach(function(d){var p=prog(t,d.d,d.d+1.1);var Tk=d.T;var sx=Tk.end-120+d.ox,sy=lanes[Tk.L].y-120;var ex=1080+d.ox,ey=330+(d.ox%30);
+      if(p<=0||p>=1){d.el.setAttribute('opacity',0);return;}
+      var x=lerp(sx,ex,p),y=lerp(sy,ey,p)-Math.sin(p*Math.PI)*140;d.el.setAttribute('cx',x);d.el.setAttribute('cy',y);d.el.setAttribute('opacity',1);});
+
+    // belt
+    belt.setAttribute('stroke-dashoffset',t>8?(-(t-8)*SPEED)%40:0);
+    Object.keys(M).forEach(function(k){M[k].count=0;M[k].glow.setAttribute('opacity',0);});
+    var firstLit={};
+    items.forEach(function(it){var ig=it.g;var age=t-it.ts;
+      if(age<0||t>30){ig.setAttribute('opacity',0);return;}
+      var x=X0+SPEED*age,y=490;
+      if(it.type==='organic'){ if(x>2490){ig.setAttribute('opacity',0);return;} ig.setAttribute('opacity',1);ig.setAttribute('transform','translate('+x+' '+y+')');return;}
+      var m=M[it.type==='glass'?'glass':it.type];var tHit=(m.x-X0)/SPEED;
+      if(age<tHit){ig.setAttribute('opacity',1);ig.setAttribute('transform','translate('+x+' '+y+')');return;}
+      var fp=(age-tHit)/0.7;
+      if(fp<1){var fx=m.x+Math.sin(fp*3)*6,fy=lerp(490,330,ease(fp))-Math.sin(fp*Math.PI)*60;ig.setAttribute('opacity',1);ig.setAttribute('transform','translate('+fx+' '+fy+') rotate('+(fp*360)+')');m.glow.setAttribute('opacity',(1-fp)*.9);}
+      else{ig.setAttribute('opacity',0);m.count++;if(m.sale)firstLit[it.type]=true;}
+    });
+    Object.keys(M).forEach(function(k){var h=Math.min(100,M[k].count*16);M[k].fill.setAttribute('y',370-h);M[k].fill.setAttribute('height',h);});
+    ['plastic','metal','cloth'].forEach(function(k){streams[k].classList.toggle('lit',!!firstLit[k]||t>=45);});
+
+    // digester
+    slurryFlow.setAttribute('stroke-dashoffset',-(t*60)%24);slurryFlow.setAttribute('opacity',t>13.5?1:0);
+    var lvl=ease(prog(t,17,21))*120;slurry.setAttribute('y',560-lvl);slurry.setAttribute('height',lvl);
+    bubbles.forEach(function(b){if(t<19.5){b.el.setAttribute('opacity',0);return;}var ph=((t-19.5)*1.2+b.o)%1.6/1.6;var y=560-ph*230;b.el.setAttribute('cy',y);b.el.setAttribute('cx',b.x+Math.sin(ph*9+b.o)*6);b.el.setAttribute('opacity',ph<.9?.8:0);});
+    var br=t>20?Math.sin(t*2.2)*8:0;dome.setAttribute('d','M2690 392Q2850 '+(230-br)+' 3010 392');
+    gasFlow1.setAttribute('opacity',t>21?1:0);gasFlow1.setAttribute('stroke-dashoffset',-(t*80)%28);
+    digFlow.setAttribute('opacity',t>22?1:0);digFlow.setAttribute('stroke-dashoffset',-(t*70)%30);
+
+    // purifier + compressor + cylinders
+    var pur=prog(t,24.5,28);ch4Txt.textContent='CH₄ '+(60+36.5*ease(pur)).toFixed(1).replace('.0','')+'%';
+    ch4Box.setAttribute('stroke',pur>=1?'#7FB24A':'#2FB5E8');
+    gasFlow2.setAttribute('opacity',t>25.5?1:0);gasFlow2.setAttribute('stroke-dashoffset',-(t*80)%22);
+    var bar=ease(prog(t,27,29))*250;barTxt.textContent=Math.round(bar)+' bar';var ang=-120+bar/250*240;needle.setAttribute('transform','rotate('+ang+' 3495 470)');
+    cyl.forEach(function(f,i){var h=ease(prog(t,28.2+i*0.55,28.2+i*0.55+0.6))*220;f.setAttribute('y',555-h);f.setAttribute('height',h);});
+
+    // delivery truck
+    var dp=ease(prog(t,32.4,35.2));var dx=lerp(4000,4440,dp);var dVis=t>=31.8?1:0;
+    ctr.setAttribute('transform','translate('+dx+' 575)');ctr.setAttribute('opacity',dVis);
+    streams.gas.classList.toggle('lit',t>=35.4);
+
+    // manure
+    bags.forEach(function(b,i){var p=prog(t,38+i*0.45,38.4+i*0.45);b.setAttribute('opacity',p);b.setAttribute('transform','translate(0 '+((1-p)*-30)+')');});
+    var tp=ease(prog(t,41.2,43.6));var tx2=lerp(5180,5560,tp);trac.setAttribute('transform','translate('+tx2+' 575)');trac.setAttribute('opacity',t>40.8?1:0);
+    crops.forEach(function(c,i){var p=ease(prog(t,43.2+i*0.08,44.6+i*0.08));c.g.setAttribute('transform','translate('+c.x+' 520) scale(1 '+(0.1+0.9*p)+')');});
+    loopTxt.setAttribute('opacity',prog(t,44,44.8));
+    streams.manure.classList.toggle('lit',t>=40.6);
+
+    coins.forEach(function(c){var p=prog(t,c.t,c.t+1.6);var vis=p>0&&p<1?1:0;var y=c.y-p*40;c.g.setAttribute('opacity',vis?(p<.2?p*5:p>.8?(1-p)*5:1):0);c.g.setAttribute('transform','translate('+c.x+' '+y+') scale('+(0.6+0.4*Math.min(1,p*4))+')');});
+
+    // finale
+    var fo=prog(t,47,48.2);fin.setAttribute('opacity',fo);
+    cardG.forEach(function(cg,i){var p=ease(prog(t,47.6+i*0.35,48.3+i*0.35));cg.setAttribute('opacity',p);cg.setAttribute('transform','translate(0 '+((1-p)*40)+')');});
+
+    // chapters
+    var ci=0;for(var i=0;i<CH.length;i++)if(t>=CH[i].t)ci=i;
+    if(ci!==curCh){curCh=ci;cap.querySelector('b').textContent=CH[ci].title;cap.querySelector('span').textContent=CH[ci].text;badge.textContent='STEP '+(ci+1)+' OF '+CH.length;
+      CH.forEach(function(c,i){c.btn.classList.toggle('on',i===ci);c.btn.classList.toggle('done',i<ci);});
+      if(chips.scrollWidth>chips.clientWidth){var b=CH[ci].btn;chips.scrollTo({left:b.offsetLeft-20,behavior:'smooth'});}}
+    progEl.style.width=(t/TOTAL*100).toFixed(1)+'%';
+  }
+
+  function frame(ts){
+    if(last==null)last=ts;var dt=Math.min(0.05,(ts-last)/1000);last=ts;
+    if(playing&&visible){T+=dt;if(T>TOTAL){T=0;resetDerived();}render();}
+    requestAnimationFrame(frame);
+  }
+  var playBtn=document.getElementById('s-play');
+  function toggle(){playing=!playing;playBtn.textContent=playing?'❚❚ Pause':'▶ Play';}
+  playBtn.onclick=toggle;
+  document.getElementById('s-replay').onclick=function(){T=0;resetDerived();if(!playing)toggle();render();};
+  document.getElementById('s-full').onclick=function(){var st=document.getElementById('s-stage');try{if(document.fullscreenElement)document.exitFullscreen();else if(st.requestFullscreen)st.requestFullscreen();else if(st.webkitRequestFullscreen)st.webkitRequestFullscreen();}catch(e){}};
+
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){visible=e.isIntersecting;});},{threshold:0.25}).observe(document.getElementById('s-stage'));}else visible=true;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){playing=false;playBtn.textContent='▶ Play';T=48.5;}
+  render();requestAnimationFrame(frame);
+
+  // map old 3D buttons to story chapters
+  window.cbgStoryJump=jump;
+})();
+</script>
+</section>
+
+
+
+
+<!-- hidden placeholders keep the older script running -->
+<div aria-hidden="true" style="display:none"><div class="studio-viewport-wrap"><div id="complete-flow"><svg class="flow-map"></svg></div><div id="overview-caption"></div><button id="overview-play"></button><button id="overview-restart"></button><button id="overview-fullscreen"></button><div id="hud-live-yield"></div><div id="play-pause-btn"></div><div id="stage-desc"></div><div id="stage-status-tag"></div><div id="stage-title"></div><div id="studio-stepper"></div><div id="tm-1"></div><div id="tm-2"></div><div id="tm-3"></div><div id="tm-4"></div><div id="tour-progress-fill"></div><div id="tour-timer-text"></div><div id="tour-toggle-btn"></div><div id="view-night-btn"></div><div id="view-realistic-btn"></div><div id="view-xray-btn"></div></div></div>
+<!-- SORTING MACHINES SECTION -->
+<section style="padding-top:40px">
+  <div class="wrap reveal">
+    <div class="eyebrow">No need for people to separate waste</div>
+    <h2>Machines at our plant sort the garbage</h2>
+    <ol class="steps">
+      <li>
+        <div>
+          <b>Bag opener and hand-picking belt</b>
+          <span>Removes oversize items, packing sacks, glass bottles and stones before mechanical processing.</span>
+          <a class="step-3d-action" href="#transformation-3d" onclick="selectStudioStage(1)">Watch it in the animation ↗</a>
+        </div>
+      </li>
+      <li>
+        <div>
+          <b>Rotating drum screen (Trommel)</b>
+          <span>Inclined 8° mesh cylinder spins to separate wet, food-sized waste (&lt;80mm) from large dry combustibles.</span>
+          <a class="step-3d-action" href="#transformation-3d" onclick="selectStudioStage(1)">Watch it in the animation ↗</a>
+        </div>
+      </li>
+      <li>
+        <div>
+          <b>Overhead suspended magnet</b>
+          <span>Continuous cross-belt magnet extracts iron, tin cans and steel scraps into a dedicated recovery bin.</span>
+          <a class="step-3d-action" href="#transformation-3d" onclick="selectStudioStage(1)">Watch it in the animation ↗</a>
+        </div>
+      </li>
+      <li>
+        <div>
+          <b>Eddy current separator</b>
+          <span>Alternating magnetic fields repel non-ferrous metals, cleanly recovering aluminium soda cans.</span>
+          <a class="step-3d-action" href="#transformation-3d" onclick="selectStudioStage(1)">Watch it in the animation ↗</a>
+        </div>
+      </li>
+      <li>
+        <div>
+          <b>Air density classifier</b>
+          <span>High-velocity air nozzles blow away light plastics, film and paper wrappers into a baling chute.</span>
+          <a class="step-3d-action" href="#transformation-3d" onclick="selectStudioStage(1)">Watch it in the animation ↗</a>
+        </div>
+      </li>
+      <li>
+        <div>
+          <b>Hydro-pulper &amp; organic press</b>
+          <span>Squeezes clean wet pulp out of what’s left; removes remaining grit and delivers rich slurry to the digester.</span>
+          <a class="step-3d-action" href="#transformation-3d" onclick="selectStudioStage(2)">Watch it in the animation ↗</a>
+        </div>
+      </li>
+    </ol>
+    <p class="small">The plastic, metal and paper sorted out are sold, so the sorting pays for much of itself.</p>
+  </div>
+</section>
+
+<!-- PROVEN IN INDIA -->
+<section style="padding-top:0">
+  <div class="wrap reveal">
+    <div class="eyebrow">Proven in India</div>
+    <h2>Indore already does this</h2>
+    <div class="grid g3">
+      <div class="gcard fact"><div class="big">550 t</div><p>of city wet waste processed every day</p></div>
+      <div class="gcard fact"><div class="big">17,000 kg</div><p>of gas a day, plus 100 tonnes of compost</p></div>
+      <div class="gcard fact"><div class="big">₹2.5 cr</div><p>a year paid by the private operator to the city</p></div>
+    </div>
+    <p class="small">A private company invested ₹150 crore; the city put in nothing. Running successfully since 2022.</p>
+  </div>
+</section>
+
+<!-- THE BUYER -->
+<section class="dark">
+  <div class="wrap reveal">
+    <div class="eyebrow">The buyer</div>
+    <h2 class="statement">The government buys every kilogram of gas we make.</h2>
+    <div class="grid g2">
+      <div class="bar"><h3>Long-term contract</h3><p>Government oil companies (IOCL, HPCL, BPCL) buy at a fixed, published price under the central SATAT scheme, through a long-term purchase agreement.</p></div>
+      <div class="bar"><h3>Demand set by law</h3><p>City gas distribution networks must blend compressed biogas, with mandatory blending targets scaling up every year.</p></div>
+    </div>
+    <div class="meter" aria-label="Required biogas blending: 1% in 2025-26 rising to 5% by 2028-29">
+      <div class="meter-row"><b>2025–26</b><div class="meter-track"><div class="meter-fill" style="width:20%"></div></div><i>1%</i></div>
+      <div class="meter-row"><b>2028–29</b><div class="meter-track"><div class="meter-fill" style="width:100%"></div></div><i>5%</i></div>
+    </div>
+  </div>
+</section>
+
+<!-- GOVERNMENT SUPPORT -->
+<section>
+  <div class="wrap reveal">
+    <div class="eyebrow">Government support</div>
+    <h2>Strong support from both governments</h2>
+    <div class="grid g2">
+      <div class="card"><h3>Central subsidy</h3><p>Government of India capital subsidy under MNRE &amp; GOBARdhan for every new compressed biogas plant.</p></div>
+      <div class="card"><h3>Andhra Pradesh subsidy</h3><p>20% capital subsidy on fixed capital under the AP Integrated Clean Energy Policy 2024.</p></div>
+      <div class="card"><h3>Tax refunds</h3><p>100% State GST and industrial electricity duty refunded for the first 5 operating years.</p></div>
+      <div class="card"><h3>City partnership</h3><p>Municipal corporations deliver city garbage to our plant gate daily under long-term concession agreements.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANT AT A GLANCE & INTERACTIVE MASS-BALANCE CALCULATOR -->
+<section id="plant-economics">
+  <div class="wrap reveal">
+    <div class="eyebrow">Our plant</div>
+    <h2>The plant at a glance</h2>
+    <table class="tbl">
+      <tr><th>Item</th><th style="text-align:right">Figure</th></tr>
+      <tr><td>Gas produced</td><td class="n">5 tonnes a day (5,000 kg/day)</td></tr>
+      <tr><td>Wet waste needed<br><span class="small">One large city or 2–3 nearby towns, plus vegetable markets, hotels and slaughterhouses</span></td><td class="n">≈ 160 tonnes a day</td></tr>
+      <tr><td>Gas price from oil companies</td><td class="n">≈ ₹75 per kg</td></tr>
+      <tr><td>Extra income</td><td class="n">Manure, recyclables, city tipping fee</td></tr>
+      <tr><td>Plant cost, before subsidies</td><td class="n">≈ ₹28 crore</td></tr>
+    </table>
+
+    <!-- Interactive Waste-to-Gas Mass Balance Calculator -->
+    <div class="calc-card">
+      <div class="calc-header">
+        <div>
+          <div class="eyebrow" style="margin-bottom:6px">Interactive Financial &amp; Output Simulator</div>
+          <h3 style="font-size:24px;margin-bottom:4px">Scale the Plant: Waste Input to Gas Yield</h3>
+          <p style="color:var(--muted);font-size:15px">Drag the slider to calculate daily CBG output, diesel displacement, and annual revenue.</p>
+        </div>
+      </div>
+
+      <div class="slider-box">
+        <div class="slider-header">
+          <b>Municipal Waste Feedstock Input</b>
+          <span class="slider-val"><span id="calc-waste-val">160</span> Tonnes / Day</span>
+        </div>
+        <input type="range" min="100" max="250" step="10" value="160" class="custom-range" id="waste-slider" oninput="updateCalculator(this.value)">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px">
+          <span>100 TPD (Medium Municipality)</span>
+          <span>160 TPD (Standard Plant)</span>
+          <span>250 TPD (Major City Cluster)</span>
+        </div>
+      </div>
+
+      <div class="calc-results-grid">
+        <div class="res-box primary">
+          <div class="r-lbl">Pure Bio-CNG Yield</div>
+          <div class="r-val" id="calc-gas-val">5.0 TPD</div>
+          <div class="r-sub" id="calc-gas-kg">5,000 kg / day at 250 Bar</div>
+        </div>
+        <div class="res-box">
+          <div class="r-lbl">Annual Gas Revenue</div>
+          <div class="r-val" style="color:var(--dark)" id="calc-gas-rev">₹11.6 Cr</div>
+          <div class="r-sub">@ ₹75/kg (SATAT contract)</div>
+        </div>
+        <div class="res-box">
+          <div class="r-lbl">Organic Manure (FOM)</div>
+          <div class="r-val" style="color:var(--green)" id="calc-fom-val">35 TPD</div>
+          <div class="r-sub" id="calc-fom-rev">₹1.3 Cr / yr from farmers</div>
+        </div>
+        <div class="res-box">
+          <div class="r-lbl">Annual Net Cash Flow</div>
+          <div class="r-val" style="color:var(--amber)" id="calc-net-cash">₹5.5 Cr</div>
+          <div class="r-sub">Year 3 onwards at 90% capacity</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FINANCIALS: MONEY IN, MONEY OUT -->
+<section style="padding-top:0">
+  <div class="wrap reveal">
+    <div class="eyebrow">Money in, money out</div>
+    <h2>A normal operating year</h2>
+    <table class="tbl">
+      <tr><th>From year 3, at 90% capacity</th><th style="text-align:right">₹ crore a year</th></tr>
+      <tr><td>Gas sales (1,485 tonnes at ₹75/kg)</td><td class="n">11.6</td></tr>
+      <tr><td>Organic manure sales</td><td class="n">1.3</td></tr>
+      <tr class="sum"><td>Total income</td><td class="n">12.9</td></tr>
+      <tr><td>Waste handling and reject disposal</td><td class="n neg">(1.5)</td></tr>
+      <tr><td>Electricity</td><td class="n neg">(1.1)</td></tr>
+      <tr><td>Transporting gas to the oil company</td><td class="n neg">(0.5)</td></tr>
+      <tr><td>Salaries, about 35 staff</td><td class="n neg">(1.6)</td></tr>
+      <tr><td>Maintenance contract and spares</td><td class="n neg">(0.7)</td></tr>
+      <tr><td>Chemicals, insurance, admin</td><td class="n neg">(1.0)</td></tr>
+      <tr class="sum"><td>Running costs</td><td class="n neg">(6.4)</td></tr>
+      <tr class="sum"><td>Operating profit</td><td class="n">6.5</td></tr>
+      <tr><td>Income tax</td><td class="n neg">(1.0)</td></tr>
+      <tr class="hi"><td>Cash in hand every year</td><td class="n">≈ 5.5</td></tr>
+    </table>
+    <p class="small">Years 1 and 2 earn less while the plant ramps up (60% and 80% capacity). Figures in brackets are costs.</p>
+  </div>
+</section>
+
+<!-- INVESTOR RETURNS -->
+<section class="amber">
+  <div class="wrap reveal">
+    <div class="eyebrow" style="color:var(--dark)">Your returns</div>
+    <h2>What your money earns</h2>
+    <div class="grid g2">
+      <div class="ret"><div class="big">4–5 yrs</div><p>to get your full investment back*</p></div>
+      <div class="ret"><div class="big">≈ 18%</div><p>return every year</p></div>
+      <div class="ret"><div class="big">≈ 2×</div><p>your money back in 10 years</p></div>
+      <div class="ret darkcard"><div class="big">20+ yrs</div><p>of steady income from one plant</p></div>
+    </div>
+    <p class="note">*Counted from the start of operations, with government subsidies. Estimates at today’s government gas price and subsidy rules; final figures after the detailed project study.</p>
+  </div>
+</section>
+
+<!-- SUPPLIER GUARANTEES -->
+<section class="dark">
+  <div class="wrap reveal">
+    <div class="eyebrow">How your money is protected</div>
+    <h2>Guarantees from our machine suppliers</h2>
+    <div class="grid g2">
+      <div class="gcard"><h3>Gas output guarantee</h3><p>5 tonnes a day at over 96% methane purity, or the equipment supplier pays a contractual penalty.</p></div>
+      <div class="gcard"><h3>Uptime guarantee</h3><p>90–95% operational availability for key machines that earn our commercial revenue.</p></div>
+      <div class="gcard"><h3>Fast service</h3><p>OEM service engineer on site within 24–48 hours; critical spare parts inventory maintained at the plant.</p></div>
+      <div class="gcard"><h3>Warranty</h3><p>Comprehensive 2-year warranty on core digesters, membranes and compressors, counted from commissioning.</p></div>
+      <div class="gcard"><h3>Fixed maintenance cost</h3><p>5-year Annual Maintenance Contract (AMC) locked in at fixed yearly rates.</p></div>
+      <div class="gcard"><h3>One responsible supplier</h3><p>Turnkey EPC contractor answers for the complete integrated plant, eliminating vendor friction.</p></div>
+    </div>
+    <p class="small">10% of the equipment supplier’s payment is retained until performance benchmark tests are achieved.</p>
+  </div>
+</section>
+
+<!-- PUBLIC BENEFIT -->
+<section>
+  <div class="wrap reveal">
+    <div class="eyebrow">Public benefit</div>
+    <h2>Good for people, good for the state</h2>
+    <div class="grid g3">
+      <div class="card topG"><h3>Cleaner cities</h3><p>Eliminates open dump yards, foul odours and leachate contamination of groundwater.</p></div>
+      <div class="card topG"><h3>Local jobs</h3><p>Over 50 direct industrial jobs and 100+ indirect logistics jobs created locally.</p></div>
+      <div class="card topG"><h3>Help for farmers</h3><p>Rich organic bio-manure (FOM) replaces expensive chemical fertilisers and restores soil health.</p></div>
+      <div class="card topA"><h3>Zero emissions burning</h3><p>Prevents methane escape and dump fires; produces clean, smokeless vehicular fuel.</p></div>
+      <div class="card topA"><h3>Made in Andhra</h3><p>Generates domestic energy in the state, directly substituting imported fossil LNG.</p></div>
+      <div class="card topA"><h3>Proven model</h3><p>Based on Indore's 550 TPD plant running since 2022.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY THIS WORKS -->
+<section class="dark">
+  <div class="wrap reveal">
+    <div class="eyebrow">Why this works</div>
+    <div class="check"><span class="tick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F2E25" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>Guaranteed buyer: long-term purchase agreement with government oil companies</div>
+    <div class="check"><span class="tick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F2E25" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>Raw material: the city delivers about 160 TPD of waste to our plant gate</div>
+    <div class="check"><span class="tick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F2E25" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>Subsidies: Central GOBARdhan capital grant + 20% AP Clean Energy Policy subsidy</div>
+    <div class="check"><span class="tick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F2E25" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>Fast payback: Full investment recovered in 4–5 years with ~18% annual return</div>
+    <h2 class="tag">Clean city. Clean fuel.<br>Steady returns for years.</h2>
+  </div>
+</section>
+
+<footer>© 2026 Kumaresan Ramasamy · All rights reserved · Confidential: prepared for invited investors only, please do not forward or copy · Estimates subject to detailed project study<span id="wm-viewer-note"></span></footer>
+
+<!-- ========================================== -->
+<!-- 3D MOTION ENGINE & ANIMATION SCRIPTS       -->
+<!-- ========================================== -->
+<script>
+// --- Global Telemetry Data by Stage ---
+var STAGE_DATA = [
+  {
+    title: "Stage 1: Waste Reception & Feedstock",
+    tag: "FEED RATE: 160 TPD",
+    desc: "160 tonnes/day of urban municipal wet waste and agricultural market residues arrive at the tipping floor. The heavy-duty intake hopper and cleats conveyor transport raw mixed waste smoothly into the pre-treatment bay.",
+    m1: "Municipal Waste", m2: "160 Tonnes/Day", m3: "100% Inflow", m4: "Trommel Screen",
+    camPos: [-18, 8.5, 12], camTarget: [-14, 2.5, 1]
+  },
+  {
+    title: "Stage 2: 6-Stage Automated Sorting",
+    tag: "RECOVERY: 94% PURITY",
+    desc: "The inclined rotating Trommel screen drum separates wet organic waste from oversized plastics and textiles. Overhead cross-belt magnets extract ferrous metals, eddy currents separate aluminium, and the organic press squeezes clean, digestible wet pulp.",
+    m1: "Rotary Trommel", m2: "12 RPM Drum", m3: "94% Clean Pulp", m4: "CSTR Digester",
+    camPos: [-10, 6.5, 11], camTarget: [-8, 3.5, -1]
+  },
+  {
+    title: "Stage 3: CSTR Anaerobic Digester Dome",
+    tag: "TEMP: 37.5°C · pH: 7.2",
+    desc: "Inside the continuous stirred tank reactor (CSTR), anaerobic methanogenic bacteria break down organic slurry at 37°C mesophilic temperature. Bioluminescent methane bubbles continuously rise through the liquid into the flexible gas-holder dome.",
+    m1: "Biogas Output", m2: "≈ 7,200 Nm³/Day", m3: "60% Raw CH₄", m4: "PSA Scrubber",
+    camPos: [2, 9, 14], camTarget: [0, 4.5, 0]
+  },
+  {
+    title: "Stage 4: Gas Upgrading & Scrubbing (PSA)",
+    tag: "PURITY: >96.5% CH₄",
+    desc: "Raw biogas undergoes biological H₂S desulfurization and moisture condensation. Twin Pressure Swing Adsorption (PSA) columns and molecular membranes strip out Carbon Dioxide (CO₂), elevating methane purity above 96.5% (superior to natural gas).",
+    m1: "Purification Skid", m2: "96.5% Methane", m3: "CO₂ Stripped", m4: "250-Bar Comp.",
+    camPos: [11, 7.5, 10], camTarget: [8, 4.5, -1]
+  },
+  {
+    title: "Stage 5: 250-Bar Compression & Cascade Dispatch",
+    tag: "PRESSURE: 250 BAR",
+    desc: "A heavy-duty 4-stage compressor boosts the clean biomethane to 250 bar (3,600 psi). High-pressure gas fills stationary cascade cylinder racks and mobile transport cascade tankers for direct delivery to HPCL, BPCL and IOCL city retail networks.",
+    m1: "CBG Output", m2: "5,000 kg / Day", m3: "250 Bar Storage", m4: "Oil Co. Offtake",
+    camPos: [18, 7.5, 12], camTarget: [15, 3.5, 1]
+  }
+];
+
+// --- Intersection Observer for Scroll Reveals ---
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){
+    els.forEach(function(e){ e.classList.add('on'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        en.target.classList.add('on');
+        io.unobserve(en.target);
+      }
+    });
+  },{threshold:0.12});
+  els.forEach(function(e){ io.observe(e); });
+})();
+
+// --- Interactive Waste-to-Gas Mass Balance Calculator ---
+function updateCalculator(val){
+  val = parseFloat(val);
+  document.getElementById('calc-waste-val').innerText = val;
+  
+  // Standard conversion factor: 160 TPD = 5.0 TPD CBG (0.03125 kg gas per kg wet waste)
+  var gasTpd = (val * 0.03125).toFixed(1);
+  var gasKg = Math.round(val * 31.25);
+  var gasRev = ((gasKg * 365 * 75 * 0.9) / 10000000).toFixed(1); // 90% capacity
+  var fomTpd = Math.round(val * 0.22);
+  var fomRev = ((fomTpd * 365 * 1000 * 1.8 * 0.9) / 10000000).toFixed(1);
+  var netCash = (parseFloat(gasRev) * 0.47).toFixed(1);
+
+  document.getElementById('calc-gas-val').innerText = gasTpd + " TPD";
+  document.getElementById('calc-gas-kg').innerText = gasKg.toLocaleString() + " kg / day at 250 Bar";
+  document.getElementById('calc-gas-rev').innerText = "₹" + gasRev + " Cr";
+  document.getElementById('calc-fom-val').innerText = fomTpd + " TPD";
+  document.getElementById('calc-fom-rev').innerText = "₹" + fomRev + " Cr / yr from farmers";
+  document.getElementById('calc-net-cash').innerText = "₹" + netCash + " Cr";
+
+  // Update HUD
+  var liveYieldEl = document.getElementById('hud-live-yield');
+  if(liveYieldEl) liveYieldEl.innerText = gasKg.toLocaleString() + " kg / day";
+}
+
+// ===============================================================
+// 3D MOTION ENGINE IMPLEMENTATION (THREE.JS + PROCEDURAL MODELS)
+// ===============================================================
+var heroScene, heroCamera, heroRenderer, heroAnimationId;
+var heroParticles = [], heroTrommel, heroAgitator, heroDome;
+var heroSpeedMult = 1.0;
+var heroCamTarget = new (window.THREE ? THREE.Vector3 : Object)(0, 2, 0);
+
+var studioScene, studioCamera, studioRenderer, studioAnimationId;
+var studioControls = { isPlaying: true, viewMode: 'realistic', currentStage: 0 };
+var studioTrommel, studioAgitator, studioDome, studioPiston, studioCompressorGlow;
+var studioParticles = {
+  waste: [],
+  slurry: [],
+  methaneBubbles: [],
+  rawGas: [],
+  pureCBG: [],
+  cascadeGas: []
+};
+var studioUprightRings = [];
+var autoTourActive = false;
+var autoTourTimer = 0;
+var autoTourDuration = 16000; // 7 seconds per stage
+var studioCamFrom = null, studioCamTo = null, studioTargetFrom = null, studioTargetTo = null;
+var studioTransitionProgress = 1.0;
+
+// Helper: Materials Generator - High-Contrast Industrial Materials
+function createMaterials(THREE){
+  return {
+    ground: new THREE.MeshStandardMaterial({ color: 0x122920, roughness: 0.75, metalness: 0.15 }),
+    road: new THREE.MeshStandardMaterial({ color: 0x192521, roughness: 0.65 }),
+    curb: new THREE.MeshStandardMaterial({ color: 0xE8A33D, roughness: 0.3, metalness: 0.4 }),
+    tankGreen: new THREE.MeshStandardMaterial({ color: 0x184A3B, roughness: 0.35, metalness: 0.25 }),
+    tankAccent: new THREE.MeshStandardMaterial({ color: 0xE8A33D, roughness: 0.25, metalness: 0.5, emissive: 0x664411, emissiveIntensity: 0.25 }),
+    domeTranslucent: new THREE.MeshStandardMaterial({
+      color: 0x3E8C66,
+      emissive: 0x18563B,
+      emissiveIntensity: 0.55,
+      roughness: 0.2,
+      metalness: 0.15,
+      transparent: true,
+      opacity: 0.88
+    }),
+    slurry: new THREE.MeshStandardMaterial({ color: 0x2A4524, roughness: 0.85 }),
+    stainless: new THREE.MeshStandardMaterial({ color: 0xD6DFDC, roughness: 0.18, metalness: 0.88 }),
+    chrome: new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.08, metalness: 0.95 }),
+    pipeAmber: new THREE.MeshStandardMaterial({ color: 0xE8A33D, roughness: 0.25, metalness: 0.75, emissive: 0xE8A33D, emissiveIntensity: 0.35 }),
+    pipeGreen: new THREE.MeshStandardMaterial({ color: 0x3E8C66, roughness: 0.3, metalness: 0.5, emissive: 0x1A4D35, emissiveIntensity: 0.2 }),
+    cylinderGreen: new THREE.MeshStandardMaterial({ color: 0x114230, roughness: 0.28, metalness: 0.45 }),
+    cylinderGold: new THREE.MeshStandardMaterial({ color: 0xE8A33D, roughness: 0.2, metalness: 0.75, emissive: 0xE8A33D, emissiveIntensity: 0.25 }),
+    glowAmber: new THREE.MeshBasicMaterial({ color: 0xFFB648 }),
+    glowGreen: new THREE.MeshBasicMaterial({ color: 0x4EFA90 }),
+    glowCyan: new THREE.MeshBasicMaterial({ color: 0x00E5BE }),
+    wasteOrganic: new THREE.MeshStandardMaterial({ color: 0x4E8E38, roughness: 0.75 }),
+    wastePlastic: new THREE.MeshStandardMaterial({ color: 0x1E88E5, roughness: 0.4, metalness: 0.2 }),
+    wasteMetal: new THREE.MeshStandardMaterial({ color: 0xC5CED0, roughness: 0.2, metalness: 0.92 }),
+    wireframeTrommel: new THREE.MeshStandardMaterial({ color: 0xA3BDB0, wireframe: true, roughness: 0.4 })
+  };
+}
+
+// Procedural Plant Assembly Function
+function buildProceduralPlant(THREE, mats){
+  var plant = new THREE.Group();
+
+  // 1. Foundation Base Slab
+  var baseGeo = new THREE.CylinderGeometry(26, 27, 1.2, 48);
+  var baseMesh = new THREE.Mesh(baseGeo, mats.ground);
+  baseMesh.position.y = -0.6;
+  baseMesh.receiveShadow = true;
+  plant.add(baseMesh);
+
+  // Perimeter Glow Ring
+  var ringGeo = new THREE.TorusGeometry(26.2, 0.15, 12, 64);
+  var ringMesh = new THREE.Mesh(ringGeo, mats.pipeAmber);
+  ringMesh.rotation.x = Math.PI / 2;
+  ringMesh.position.y = 0.05;
+  plant.add(ringMesh);
+
+  // Roadways & Plinths
+  var roadGeo = new THREE.PlaneGeometry(10, 48);
+  var roadMesh = new THREE.Mesh(roadGeo, mats.road);
+  roadMesh.rotation.x = -Math.PI / 2;
+  roadMesh.position.set(18, 0.02, 0);
+  plant.add(roadMesh);
+
+  // ==============================================================
+  // ZONE 1: WASTE INTAKE & FEED HOPPER (Left Zone: X = -15)
+  // ==============================================================
+  var z1Group = new THREE.Group();
+  z1Group.position.set(-15, 0, 2);
+
+  // Tipping Ramp
+  var rampGeo = new THREE.BoxGeometry(7, 1.5, 6);
+  var rampMesh = new THREE.Mesh(rampGeo, mats.ground);
+  rampMesh.position.set(-4, 0.75, 0);
+  z1Group.add(rampMesh);
+
+  // Hopper Funnel (Inverted pyramid)
+  var hopperGeo = new THREE.CylinderGeometry(3.2, 1.4, 2.5, 4);
+  var hopperMesh = new THREE.Mesh(hopperGeo, mats.tankGreen);
+  hopperMesh.rotation.y = Math.PI / 4;
+  hopperMesh.position.set(0, 2.2, 0);
+  z1Group.add(hopperMesh);
+
+  // Inclined Conveyor Truss
+  var conveyorGroup = new THREE.Group();
+  conveyorGroup.position.set(1.5, 1.5, 0);
+  conveyorGroup.rotation.z = -0.42; // angle up towards trommel
+
+  var beltGeo = new THREE.BoxGeometry(7.5, 0.25, 1.8);
+  var beltMesh = new THREE.Mesh(beltGeo, mats.curb);
+  conveyorGroup.add(beltMesh);
+
+  var rail1 = new THREE.Mesh(new THREE.BoxGeometry(7.5, 0.4, 0.1), mats.stainless);
+  rail1.position.z = 0.95;
+  var rail2 = rail1.clone();
+  rail2.position.z = -0.95;
+  conveyorGroup.add(rail1);
+  conveyorGroup.add(rail2);
+  z1Group.add(conveyorGroup);
+
+  plant.add(z1Group);
+
+  // ==============================================================
+  // ZONE 2: 6-STAGE MECHANICAL SORTING UNIT (X = -8)
+  // ==============================================================
+  var z2Group = new THREE.Group();
+  z2Group.position.set(-8, 0, -1);
+
+  // Support Gantry Frame
+  var legGeo = new THREE.CylinderGeometry(0.12, 0.12, 4.5, 8);
+  var legMat = mats.stainless;
+  for(var lx = -2.5; lx <= 2.5; lx += 5){
+    for(var lz = -1.5; lz <= 1.5; lz += 3){
+      var leg = new THREE.Mesh(legGeo, legMat);
+      leg.position.set(lx, 2.25, lz);
+      z2Group.add(leg);
+    }
+  }
+  var platformMesh = new THREE.Mesh(new THREE.BoxGeometry(6, 0.3, 3.6), mats.stainless);
+  platformMesh.position.y = 4.2;
+  z2Group.add(platformMesh);
+
+  // Rotating Trommel Screen Drum
+  var trommelGroup = new THREE.Group();
+  trommelGroup.position.set(0, 4.8, 0);
+  trommelGroup.rotation.z = 0.14; // slanted 8 degrees
+
+  var drumGeo = new THREE.CylinderGeometry(1.6, 1.6, 5.5, 16, 1, true);
+  var drumMesh = new THREE.Mesh(drumGeo, mats.wireframeTrommel);
+  drumMesh.rotation.z = Math.PI / 2;
+  trommelGroup.add(drumMesh);
+
+  // Solid collar rings
+  for(var rx = -2.2; rx <= 2.2; rx += 2.2){
+    var ring = new THREE.Mesh(new THREE.TorusGeometry(1.62, 0.08, 8, 24), mats.tankAccent);
+    ring.rotation.y = Math.PI / 2;
+    ring.position.x = rx;
+    trommelGroup.add(ring);
+  }
+  z2Group.add(trommelGroup);
+
+  // Overhead Magnetic Cross-Belt Separator
+  var magBox = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.8, 3.2), mats.tankGreen);
+  magBox.position.set(2.4, 4.6, 0);
+  z2Group.add(magBox);
+
+  // Metal Scrap Collector Bin
+  var scrapBin = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.8, 1.5), mats.tankAccent);
+  scrapBin.position.set(2.4, 0.9, -2.2);
+  z2Group.add(scrapBin);
+
+  // Organic Slurry Hydro-Pulper Tank (Below Trommel)
+  var pulperGeo = new THREE.CylinderGeometry(1.3, 1.1, 2.4, 16);
+  var pulperMesh = new THREE.Mesh(pulperGeo, mats.stainless);
+  pulperMesh.position.set(-0.5, 1.2, 0);
+  z2Group.add(pulperMesh);
+
+  // Pulper Motor on Top
+  var motorMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.8, 12), mats.tankAccent);
+  motorMesh.position.set(-0.5, 2.6, 0);
+  z2Group.add(motorMesh);
+
+  plant.add(z2Group);
+
+  // Slurry Transfer Underground / Ground Pipe (Zone 2 -> Zone 3)
+  var pipeCurve = new THREE.LineCurve3(new THREE.Vector3(-8.5, 0.4, -1), new THREE.Vector3(-1.5, 0.4, 0));
+  var pipeGeo = new THREE.TubeGeometry(pipeCurve, 12, 0.28, 8, false);
+  var pipeMesh = new THREE.Mesh(pipeGeo, mats.pipeGreen);
+  plant.add(pipeMesh);
+
+  // ==============================================================
+  // ZONE 3: CSTR ANAEROBIC DIGESTER DOME (Center: X = 0, Z = 0)
+  // ==============================================================
+  var z3Group = new THREE.Group();
+  z3Group.position.set(0, 0, 0);
+
+  // Concrete Plinth Ring
+  var plinthMesh = new THREE.Mesh(new THREE.CylinderGeometry(6.6, 6.8, 0.6, 36), mats.ground);
+  plinthMesh.position.y = 0.3;
+  z3Group.add(plinthMesh);
+
+  // Insulated Steel Tank Body
+  var tankGeo = new THREE.CylinderGeometry(5.8, 5.8, 5.6, 36);
+  var tankMesh = new THREE.Mesh(tankGeo, mats.tankGreen);
+  tankMesh.position.y = 3.3;
+  z3Group.add(tankMesh);
+
+  // Tank Stiffener Accent Rings
+  for(var ty = 1.2; ty <= 5.4; ty += 2.0){
+    var tRing = new THREE.Mesh(new THREE.TorusGeometry(5.86, 0.08, 8, 36), mats.tankAccent);
+    tRing.rotation.x = Math.PI / 2;
+    tRing.position.y = ty;
+    z3Group.add(tRing);
+  }
+
+  // Double-Membrane Hemispherical Gas-Holder Dome
+  var domeGeo = new THREE.SphereGeometry(5.82, 36, 18, 0, Math.PI * 2, 0, Math.PI * 0.5);
+  var domeMesh = new THREE.Mesh(domeGeo, mats.domeTranslucent);
+  domeMesh.position.y = 6.1;
+  z3Group.add(domeMesh);
+
+  // Top Gas Collector Crown & Relief Valve
+  var crownGeo = new THREE.CylinderGeometry(0.8, 0.9, 0.6, 16);
+  var crownMesh = new THREE.Mesh(crownGeo, mats.tankAccent);
+  crownMesh.position.y = 11.9;
+  z3Group.add(crownMesh);
+
+  var flareRelief = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.2, 8), mats.stainless);
+  flareRelief.position.set(0, 12.6, 0);
+  z3Group.add(flareRelief);
+
+  // Spiral Exterior Catwalk Stairs
+  var stairGroup = new THREE.Group();
+  for(var si = 0; si < 24; si++){
+    var angle = (si / 24) * Math.PI * 1.5;
+    var stepMesh = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.08, 0.4), mats.stainless);
+    stepMesh.position.set(Math.cos(angle) * 6.2, 0.4 + (si * 0.23), Math.sin(angle) * 6.2);
+    stepMesh.rotation.y = -angle;
+    stairGroup.add(stepMesh);
+  }
+  z3Group.add(stairGroup);
+
+  // Internal Agitator Shaft & Blades (Visible in Cutaway / X-Ray)
+  var agitatorGroup = new THREE.Group();
+  agitatorGroup.position.set(0, 3.2, 0);
+  var shaftMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 5, 8), mats.stainless);
+  agitatorGroup.add(shaftMesh);
+
+  for(var bladeLevel of [-1.2, 0.8]){
+    for(var bRot = 0; bRot < 3; bRot++){
+      var blade = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.25, 0.08), mats.tankAccent);
+      blade.position.y = bladeLevel;
+      blade.rotation.y = (bRot * Math.PI * 2) / 3;
+      blade.rotation.x = 0.2; // pitched blade
+      agitatorGroup.add(blade);
+    }
+  }
+  z3Group.add(agitatorGroup);
+
+  // Compost & Organic Fertilizer Dewatering Shed (Behind Digester)
+  var fShed = new THREE.Mesh(new THREE.BoxGeometry(4.5, 2.5, 4.0), mats.tankGreen);
+  fShed.position.set(0, 1.25, -7.5);
+  z3Group.add(fShed);
+
+  var fShedRoof = new THREE.Mesh(new THREE.ConeGeometry(3.6, 1.2, 4), mats.curb);
+  fShedRoof.rotation.y = Math.PI / 4;
+  fShedRoof.position.set(0, 3.1, -7.5);
+  z3Group.add(fShedRoof);
+
+  plant.add(z3Group);
+
+  // Overhead Biogas Transfer Pipe (Zone 3 Dome -> Zone 4 Scrubbers)
+  var gasCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0, 11.9, 0),
+    new THREE.Vector3(4, 11.5, -0.5),
+    new THREE.Vector3(8, 7.5, -1),
+    new THREE.Vector3(8, 5.0, -1)
+  ]);
+  var gasPipeGeo = new THREE.TubeGeometry(gasCurve, 20, 0.22, 8, false);
+  var gasPipeMesh = new THREE.Mesh(gasPipeGeo, mats.pipeAmber);
+  plant.add(gasPipeMesh);
+
+  // ==============================================================
+  // ZONE 4: BIOGAS UPGRADING & PSA SCRUBBERS (X = 8, Z = -1)
+  // ==============================================================
+  var z4Group = new THREE.Group();
+  z4Group.position.set(8, 0, -1);
+
+  // Skid Plinth
+  var skidMesh = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.4, 3.4), mats.tankGreen);
+  skidMesh.position.y = 0.2;
+  z4Group.add(skidMesh);
+
+  // Twin PSA Stainless Steel Scrubbing Columns
+  var psaColGeo = new THREE.CylinderGeometry(0.85, 0.85, 6.2, 20);
+  var col1 = new THREE.Mesh(psaColGeo, mats.stainless);
+  col1.position.set(-1.0, 3.4, 0);
+  var col2 = new THREE.Mesh(psaColGeo, mats.stainless);
+  col2.position.set(1.0, 3.4, 0);
+  z4Group.add(col1);
+  z4Group.add(col2);
+
+  // Upgrading Pulsing Rings around PSA Columns
+  var ringsList = [];
+  for(var colX of [-1.0, 1.0]){
+    for(var ry = 1.5; ry <= 5.5; ry += 1.3){
+      var pRing = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.06, 8, 20), mats.glowCyan);
+      pRing.rotation.x = Math.PI / 2;
+      pRing.position.set(colX, ry, 0);
+      z4Group.add(pRing);
+      ringsList.push(pRing);
+    }
+  }
+
+  // Cross Over Piping & Valves
+  var crossPipe = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 2.0, 8), mats.pipeAmber);
+  crossPipe.rotation.z = Math.PI / 2;
+  crossPipe.position.set(0, 5.8, 0);
+  z4Group.add(crossPipe);
+
+  // Biological Desulfurizer Tower (H2S removal)
+  var h2sCol = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 4.5, 16), mats.tankAccent);
+  h2sCol.position.set(0, 2.5, -1.8);
+  z4Group.add(h2sCol);
+
+  plant.add(z4Group);
+
+  // Interconnect Pipe: Zone 4 (PSA) -> Zone 5 (Compressor)
+  var compInPipe = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 4.2, 8), mats.pipeAmber);
+  compInPipe.rotation.z = Math.PI / 2;
+  compInPipe.position.set(10.5, 3.2, 0);
+  plant.add(compInPipe);
+
+  // ==============================================================
+  // ZONE 5: 250-BAR HIGH PRESSURE COMPRESSOR (X = 13)
+  // ==============================================================
+  var z5Group = new THREE.Group();
+  z5Group.position.set(13, 0, 0);
+
+  // Heavy Anti-Vibration Plinth
+  var compPlinth = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.5, 3.0), mats.ground);
+  compPlinth.position.y = 0.25;
+  z5Group.add(compPlinth);
+
+  // Acoustic Enclosure / Compressor Body
+  var compBody = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.2, 2.2), mats.tankGreen);
+  compBody.position.y = 1.5;
+  z5Group.add(compBody);
+
+  // Cooling Fin Radiator Grill
+  var grill = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.4, 1.8), mats.stainless);
+  grill.position.set(-1.32, 1.5, 0);
+  z5Group.add(grill);
+
+  // Electric Motor Block
+  var motorBlock = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 1.6, 16), mats.stainless);
+  motorBlock.rotation.x = Math.PI / 2;
+  motorBlock.position.set(0, 1.5, 1.3);
+  z5Group.add(motorBlock);
+
+  // High-Pressure Output Coil (250 BAR)
+  var coilMesh = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.08, 8, 20), mats.pipeAmber);
+  coilMesh.position.set(1.35, 1.8, 0);
+  z5Group.add(coilMesh);
+
+  // Digital Gauge Screen (Illuminated 250 BAR)
+  var gaugeScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.4), mats.glowAmber);
+  gaugeScreen.position.set(0, 2.2, 1.12);
+  z5Group.add(gaugeScreen);
+
+  plant.add(z5Group);
+
+  // High-Pressure Braided Steel Delivery Line (Zone 5 -> Zone 6)
+  var hpLine = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 3.8, 8), mats.stainless);
+  hpLine.rotation.z = Math.PI / 2;
+  hpLine.position.set(15.2, 1.8, 0);
+  plant.add(hpLine);
+
+  // ==============================================================
+  // ZONE 6: CBG CYLINDER CASCADE & MOBILE TANKER (X = 18)
+  // ==============================================================
+  var z6Group = new THREE.Group();
+  z6Group.position.set(18, 0, 1);
+
+  // Cascade Steel Framework Rack (3 Tiers)
+  var rackFrame = new THREE.Mesh(new THREE.BoxGeometry(4.4, 3.8, 2.2), mats.wireframeTrommel);
+  rackFrame.position.set(0, 2.1, -1.8);
+  z6Group.add(rackFrame);
+
+  // 24 High-Pressure CBG Seamless Cylinders (Forest Green Body + Amber Collars)
+  var cylGeo = new THREE.CylinderGeometry(0.24, 0.24, 2.6, 12);
+  var capGeo = new THREE.SphereGeometry(0.24, 12, 8);
+  for(var row = 0; row < 3; row++){
+    for(var col = 0; col < 6; col++){
+      var cx = -1.6 + (col * 0.64);
+      var cy = 0.8 + (row * 1.15);
+      var cz = -1.8;
+
+      var cBody = new THREE.Mesh(cylGeo, mats.cylinderGreen);
+      cBody.position.set(cx, cy, cz);
+      z6Group.add(cBody);
+
+      var cCap = new THREE.Mesh(capGeo, mats.cylinderGold); // Amber shoulder band
+      cCap.position.set(cx, cy + 1.3, cz);
+      z6Group.add(cCap);
+    }
+  }
+
+  // Mobile CBG Transport Truck (Dispensing Bay)
+  var truckGroup = new THREE.Group();
+  truckGroup.position.set(0, 0, 2.4);
+
+  // Truck Chassis
+  var chassis = new THREE.Mesh(new THREE.BoxGeometry(6.2, 0.4, 2.2), mats.tankGreen);
+  chassis.position.y = 0.6;
+  truckGroup.add(chassis);
+
+  // Wheels
+  var wheelGeo = new THREE.CylinderGeometry(0.48, 0.48, 0.35, 12);
+  wheelGeo.rotateZ(Math.PI / 2);
+  for(var wx of [-2.2, -1.2, 1.8]){
+    for(var wz of [-1.15, 1.15]){
+      var wheel = new THREE.Mesh(wheelGeo, mats.ground);
+      wheel.position.set(wx, 0.48, wz);
+      truckGroup.add(wheel);
+    }
+  }
+
+  // Truck Driver Cab
+  var cab = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.8, 2.1), mats.curb);
+  cab.position.set(2.0, 1.6, 0);
+  truckGroup.add(cab);
+
+  var windshield = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 1.6), mats.stainless);
+  windshield.rotation.y = Math.PI / 2;
+  windshield.position.set(2.92, 1.7, 0);
+  truckGroup.add(windshield);
+
+  // Mobile Cascade Unit on Trailer
+  var mobileCascade = new THREE.Mesh(new THREE.BoxGeometry(3.6, 1.6, 1.9), mats.tankGreen);
+  mobileCascade.position.set(-0.8, 1.6, 0);
+  truckGroup.add(mobileCascade);
+
+  // Braided Dispensing Hose from Rack to Truck
+  var hoseCurve = new THREE.QuadraticBezierCurve3(
+    new THREE.Vector3(1.2, 2.0, -0.6),
+    new THREE.Vector3(0.5, 0.8, 1.0),
+    new THREE.Vector3(-0.5, 1.8, 1.8)
+  );
+  var hoseMesh = new THREE.Mesh(new THREE.TubeGeometry(hoseCurve, 14, 0.08, 8, false), mats.pipeAmber);
+  z6Group.add(hoseMesh);
+
+  z6Group.add(truckGroup);
+  plant.add(z6Group);
+
+  // ==============================================================
+  // ZONE 7: CLEAN BIOGAS SAFETY FLARE (Smokeless Golden Flame)
+  // ==============================================================
+  var flareGroup = new THREE.Group();
+  flareGroup.position.set(10, 0, -8);
+
+  var flareMast = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.28, 11, 12), mats.stainless);
+  flareMast.position.y = 5.5;
+  flareGroup.add(flareMast);
+
+  var flareCowl = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.28, 0.8, 12), mats.tankAccent);
+  flareCowl.position.y = 11.2;
+  flareGroup.add(flareCowl);
+
+  // Clean Blue/Gold Flame Tip
+  var flameGeo = new THREE.ConeGeometry(0.45, 1.5, 8);
+  var flameMesh = new THREE.Mesh(flameGeo, mats.glowAmber);
+  flameMesh.position.y = 12.0;
+  flareGroup.add(flameMesh);
+
+  plant.add(flareGroup);
+
+  return {
+    plantGroup: plant,
+    trommel: trommelGroup,
+    agitator: agitatorGroup,
+    dome: domeMesh,
+    flame: flameMesh,
+    psaRings: ringsList
+  };
+}
+
+// Particle System Generator
+function createProcessParticles(THREE, mats){
+  var particles = {
+    waste: [],
+    slurry: [],
+    methaneBubbles: [],
+    rawGas: [],
+    pureCBG: [],
+    cascadeGas: []
+  };
+
+  var group = new THREE.Group();
+
+  // 1. Waste Debris Tumbling on Conveyor (25 pieces)
+  var wasteGeos = [
+    new THREE.DodecahedronGeometry(0.28),
+    new THREE.BoxGeometry(0.35, 0.25, 0.3),
+    new THREE.CylinderGeometry(0.12, 0.12, 0.45, 6)
+  ];
+  for(var i = 0; i < 24; i++){
+    var wMat = i % 3 === 0 ? mats.wasteOrganic : (i % 3 === 1 ? mats.wastePlastic : mats.wasteMetal);
+    var p = new THREE.Mesh(wasteGeos[i % 3], wMat);
+    p.userData = {
+      progress: i / 24,
+      speed: 0.007 + Math.random() * 0.004,
+      rotSpeedX: Math.random() * 0.06,
+      rotSpeedY: Math.random() * 0.06,
+      lane: (Math.random() - 0.5) * 0.9
+    };
+    group.add(p);
+    particles.waste.push(p);
+  }
+
+  // 2. Methane Bubbles Rising Inside Digester Dome (60 glowing spheres)
+  var bubbleGeo = new THREE.SphereGeometry(0.16, 8, 8);
+  for(var b = 0; b < 60; b++){
+    var bubble = new THREE.Mesh(bubbleGeo, mats.glowGreen);
+    bubble.userData = {
+      baseY: 0.8 + Math.random() * 8.5,
+      angle: Math.random() * Math.PI * 2,
+      radius: Math.random() * 4.6,
+      speedY: 0.035 + Math.random() * 0.035,
+      wobbleSpeed: 2 + Math.random() * 3,
+      wobblePhase: Math.random() * Math.PI * 2
+    };
+    group.add(bubble);
+    particles.methaneBubbles.push(bubble);
+  }
+
+  // 3. Raw Gas Particles (Digester Dome -> PSA Columns, 20 particles)
+  var gasGeo = new THREE.SphereGeometry(0.14, 8, 8);
+  for(var g = 0; g < 20; g++){
+    var gp = new THREE.Mesh(gasGeo, mats.glowCyan);
+    gp.userData = {
+      progress: g / 20,
+      speed: 0.009
+    };
+    group.add(gp);
+    particles.rawGas.push(gp);
+  }
+
+  // 4. Pure High-Pressure CBG (PSA -> Compressor -> Cylinders, 35 radiant amber particles)
+  var cbgGeo = new THREE.SphereGeometry(0.18, 8, 8);
+  for(var c = 0; c < 35; c++){
+    var cp = new THREE.Mesh(cbgGeo, mats.glowAmber);
+    cp.userData = {
+      progress: c / 35,
+      speed: 0.016 + Math.random() * 0.006
+    };
+    group.add(cp);
+    particles.pureCBG.push(cp);
+  }
+
+  return { group: group, particles: particles };
+}
+
+// ===============================================================
+// INITIALIZE HERO 3D SCENE
+// ===============================================================
+function initHero3D(){
+  var canvas = document.getElementById('hero-canvas');
+  if(!canvas || !window.THREE) return;
+
+  var container = document.getElementById('hero-3d-box');
+  var width = container.clientWidth;
+  var height = container.clientHeight;
+
+  heroScene = new THREE.Scene();
+  heroScene.background = new THREE.Color(0x0A1F18);
+  heroScene.fog = new THREE.FogExp2(0x0A1F18, 0.016);
+
+  heroCamera = new THREE.PerspectiveCamera(40, width / height, 0.1, 1000);
+  heroCamera.position.set(24, 18, 28);
+  heroCamera.lookAt(0, 2, 0);
+
+  heroRenderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false });
+  heroRenderer.setSize(width, height);
+  heroRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  heroRenderer.shadowMap.enabled = true;
+
+  // Lighting - High-Contrast Industrial Studio
+  var ambientLight = new THREE.AmbientLight(0x1B382F, 0.7);
+  heroScene.add(ambientLight);
+
+  var dirLight = new THREE.DirectionalLight(0xFFF8E7, 1.4);
+  dirLight.position.set(25, 40, 20);
+  dirLight.castShadow = true;
+  heroScene.add(dirLight);
+
+  var amberFill = new THREE.PointLight(0xE8A33D, 2.8, 50);
+  amberFill.position.set(16, 8, 5);
+  heroScene.add(amberFill);
+
+  var greenFill = new THREE.PointLight(0x4EFA90, 2.5, 40);
+  greenFill.position.set(0, 8, 0);
+  heroScene.add(greenFill);
+
+  var mats = createMaterials(THREE);
+  var plantObj = buildProceduralPlant(THREE, mats);
+  heroScene.add(plantObj.plantGroup);
+  heroTrommel = plantObj.trommel;
+  heroAgitator = plantObj.agitator;
+  heroDome = plantObj.dome;
+
+  var pSystem = createProcessParticles(THREE, mats);
+  heroScene.add(pSystem.group);
+  heroParticles = pSystem.particles;
+
+  // Mouse / Touch Parallax & Drag Orbit
+  var isDragging = false;
+  var prevMouse = { x: 0, y: 0 };
+  var spherical = { radius: 42, theta: 0.8, phi: 1.05 };
+
+  canvas.addEventListener('mousedown', function(e){
+    isDragging = true;
+    prevMouse.x = e.clientX;
+    prevMouse.y = e.clientY;
+  });
+  window.addEventListener('mouseup', function(){ isDragging = false; });
+  window.addEventListener('mousemove', function(e){
+    if(!isDragging) return;
+    var dx = e.clientX - prevMouse.x;
+    var dy = e.clientY - prevMouse.y;
+    spherical.theta -= dx * 0.007;
+    spherical.phi = Math.max(0.3, Math.min(Math.PI / 2 - 0.08, spherical.phi - dy * 0.007));
+    prevMouse.x = e.clientX;
+    prevMouse.y = e.clientY;
+  });
+
+  // Touch Support
+  canvas.addEventListener('touchstart', function(e){
+    if(e.touches.length === 1){
+      isDragging = true;
+      prevMouse.x = e.touches[0].clientX;
+      prevMouse.y = e.touches[0].clientY;
+    }
+  }, {passive:true});
+  window.addEventListener('touchend', function(){ isDragging = false; });
+  window.addEventListener('touchmove', function(e){
+    if(!isDragging || e.touches.length !== 1) return;
+    var dx = e.touches[0].clientX - prevMouse.x;
+    var dy = e.touches[0].clientY - prevMouse.y;
+    spherical.theta -= dx * 0.009;
+    spherical.phi = Math.max(0.3, Math.min(Math.PI / 2 - 0.08, spherical.phi - dy * 0.009));
+    prevMouse.x = e.touches[0].clientX;
+    prevMouse.y = e.touches[0].clientY;
+  }, {passive:true});
+
+  // Animation Loop for Hero
+  var clock = new THREE.Clock();
+  function animateHero(){
+    heroAnimationId = requestAnimationFrame(animateHero);
+    var delta = clock.getDelta();
+    var time = clock.getElapsedTime() * heroSpeedMult;
+
+    // Slow auto-rotation when not dragging
+    if(!isDragging){
+      spherical.theta += 0.0025 * heroSpeedMult;
+    }
+
+    // Update Camera Position from Spherical Coordinates
+    var targetX = heroCamTarget.x + spherical.radius * Math.sin(spherical.phi) * Math.sin(spherical.theta);
+    var targetY = heroCamTarget.y + spherical.radius * Math.cos(spherical.phi);
+    var targetZ = heroCamTarget.z + spherical.radius * Math.sin(spherical.phi) * Math.cos(spherical.theta);
+    heroCamera.position.lerp(new THREE.Vector3(targetX, targetY, targetZ), 0.06);
+    heroCamera.lookAt(heroCamTarget);
+
+    // Mechanical Rotations
+    if(heroTrommel) heroTrommel.rotation.x += 0.02 * heroSpeedMult;
+    if(heroAgitator) heroAgitator.rotation.y += 0.015 * heroSpeedMult;
+    if(heroDome) heroDome.scale.setScalar(1.0 + Math.sin(time * 1.8) * 0.012);
+
+    // Animate Waste Particles (Conveyor X: -19 -> -12)
+    for(var wp of heroParticles.waste){
+      wp.userData.progress += wp.userData.speed * heroSpeedMult;
+      if(wp.userData.progress > 1.0) wp.userData.progress = 0;
+      var prog = wp.userData.progress;
+      wp.position.x = -18.5 + (prog * 6.5);
+      wp.position.y = 1.0 + (prog * 2.8);
+      wp.position.z = 2.0 + wp.userData.lane;
+      wp.rotation.x += wp.userData.rotSpeedX;
+      wp.rotation.y += wp.userData.rotSpeedY;
+    }
+
+    // Animate Methane Bubbles Inside Dome
+    for(var mb of heroParticles.methaneBubbles){
+      mb.position.y += mb.userData.speedY * heroSpeedMult;
+      if(mb.position.y > 10.5) mb.position.y = 1.2;
+      var wob = Math.sin(time * mb.userData.wobbleSpeed + mb.userData.wobblePhase) * 0.2;
+      mb.position.x = Math.cos(mb.userData.angle) * mb.userData.radius + wob;
+      mb.position.z = Math.sin(mb.userData.angle) * mb.userData.radius + wob;
+    }
+
+    // Animate Pure CBG Particles
+    for(var cp of heroParticles.pureCBG){
+      cp.userData.progress += cp.userData.speed * heroSpeedMult;
+      if(cp.userData.progress > 1.0) cp.userData.progress = 0;
+      var cprog = cp.userData.progress;
+      cp.position.x = 8.0 + (cprog * 10.5);
+      cp.position.y = 3.5 - Math.sin(cprog * Math.PI) * 0.6;
+      cp.position.z = -1.0 + (cprog * 2.6);
+    }
+
+    heroRenderer.render(heroScene, heroCamera);
+  }
+  animateHero();
+
+  // Resize handler
+  window.addEventListener('resize', function(){
+    if(!container || !heroRenderer || !heroCamera) return;
+    var nw = container.clientWidth;
+    var nh = container.clientHeight;
+    heroCamera.aspect = nw / nh;
+    heroCamera.updateProjectionMatrix();
+    heroRenderer.setSize(nw, nh);
+  });
+}
+
+// Hero View Mode Switcher
+function setHeroCameraView(view, btn){
+  document.querySelectorAll('.hero-3d-controls .cam-btn').forEach(function(b){ b.classList.remove('active'); });
+  if(btn) btn.classList.add('active');
+
+  if(view === 'overview'){
+    heroCamTarget.set(0, 2, 0);
+  } else if(view === 'digester'){
+    heroCamTarget.set(0, 6, 0);
+  } else if(view === 'cascade'){
+    heroCamTarget.set(16, 3, 1);
+  }
+}
+
+function toggleHeroParticleSpeed(btn){
+  if(heroSpeedMult === 1.0){
+    heroSpeedMult = 2.2;
+    btn.innerText = 'Flow: 2x';
+    btn.style.color = 'var(--amber)';
+  } else {
+    heroSpeedMult = 1.0;
+    btn.innerText = 'Flow: 1x';
+    btn.style.color = '';
+  }
+}
+
+// ===============================================================
+// INITIALIZE 3D TRANSFORMATION STUDIO SCENE
+// ===============================================================
+function initStudio3D(){
+  var canvas = document.getElementById('studio-canvas');
+  if(!canvas || !window.THREE) return;
+
+  var container = document.getElementById('studio-container');
+  var width = container.clientWidth;
+  var height = container.clientHeight;
+
+  studioScene = new THREE.Scene();
+  studioScene.background = new THREE.Color(0x091C16);
+  studioScene.fog = new THREE.FogExp2(0x091C16, 0.012);
+
+  studioCamera = new THREE.PerspectiveCamera(42, width / height, 0.1, 1000);
+  studioCamera.position.set(-18, 8.5, 12);
+  studioCamera.lookAt(-14, 2.5, 1);
+
+  studioRenderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false });
+  studioRenderer.setSize(width, height);
+  studioRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  studioRenderer.shadowMap.enabled = true;
+
+  // Studio Lighting - High-Contrast Industrial Studio
+  var ambient = new THREE.AmbientLight(0x1B382F, 0.7);
+  studioScene.add(ambient);
+
+  var keyLight = new THREE.DirectionalLight(0xFFF9E8, 1.5);
+  keyLight.position.set(22, 38, 22);
+  keyLight.castShadow = true;
+  studioScene.add(keyLight);
+
+  var amberAccent = new THREE.PointLight(0xE8A33D, 2.8, 55);
+  amberAccent.position.set(14, 9, 4);
+  studioScene.add(amberAccent);
+
+  var digesterGlow = new THREE.PointLight(0x4EFA90, 2.6, 45);
+  digesterGlow.position.set(0, 7, 0);
+  studioScene.add(digesterGlow);
+
+  var rimLight = new THREE.DirectionalLight(0x00E5BE, 0.6);
+  rimLight.position.set(-20, 16, -20);
+  studioScene.add(rimLight);
+
+  var mats = createMaterials(THREE);
+  var plantObj = buildProceduralPlant(THREE, mats);
+  studioScene.add(plantObj.plantGroup);
+  studioTrommel = plantObj.trommel;
+  studioAgitator = plantObj.agitator;
+  studioDome = plantObj.dome;
+  studioUprightRings = plantObj.psaRings;
+
+  var pSystem = createProcessParticles(THREE, mats);
+  studioScene.add(pSystem.group);
+  studioParticles = pSystem.particles;
+
+  // Active Machine Focus Ring Indicator
+  var focusRingGeo = new THREE.TorusGeometry(3.5, 0.12, 12, 36);
+  var focusRingMat = new THREE.MeshBasicMaterial({ color: 0xE8A33D, wireframe: false });
+  var focusRing = new THREE.Mesh(focusRingGeo, focusRingMat);
+  focusRing.rotation.x = Math.PI / 2;
+  focusRing.position.set(-14, 0.15, 2);
+  studioScene.add(focusRing);
+  studioScene.userData.focusRing = focusRing;
+
+  // Camera Drag Orbit
+  var isDragging = false;
+  var prevMouse = { x: 0, y: 0 };
+
+  canvas.addEventListener('mousedown', function(e){
+    isDragging = true;
+    prevMouse.x = e.clientX;
+    prevMouse.y = e.clientY;
+  });
+  window.addEventListener('mouseup', function(){ isDragging = false; });
+  window.addEventListener('mousemove', function(e){
+    if(!isDragging || autoTourActive) return;
+    var dx = (e.clientX - prevMouse.x) * 0.006;
+    var dy = (e.clientY - prevMouse.y) * 0.006;
+    studioCamera.position.x += dx * 8;
+    studioCamera.position.y = Math.max(3, Math.min(24, studioCamera.position.y - dy * 6));
+    prevMouse.x = e.clientX;
+    prevMouse.y = e.clientY;
+  });
+
+  // Touch handlers
+  canvas.addEventListener('touchstart', function(e){
+    if(e.touches.length === 1){
+      isDragging = true;
+      prevMouse.x = e.touches[0].clientX;
+      prevMouse.y = e.touches[0].clientY;
+    }
+  }, {passive:true});
+  window.addEventListener('touchend', function(){ isDragging = false; });
+  window.addEventListener('touchmove', function(e){
+    if(!isDragging || e.touches.length !== 1 || autoTourActive) return;
+    var dx = (e.touches[0].clientX - prevMouse.x) * 0.007;
+    var dy = (e.touches[0].clientY - prevMouse.y) * 0.007;
+    studioCamera.position.x += dx * 9;
+    studioCamera.position.y = Math.max(3, Math.min(24, studioCamera.position.y - dy * 7));
+    prevMouse.x = e.touches[0].clientX;
+    prevMouse.y = e.touches[0].clientY;
+  }, {passive:true});
+
+  // Studio Animation Loop
+  var clock = new THREE.Clock();
+  function animateStudio(){
+    studioAnimationId = requestAnimationFrame(animateStudio);
+    var delta = clock.getDelta();
+    var time = clock.getElapsedTime();
+
+    if(!studioControls.isPlaying) return;
+
+    // Smooth Camera Transition Interpolation
+    if(studioTransitionProgress < 1.0){
+      studioTransitionProgress += delta * 1.35;
+      var t = Math.min(1.0, studioTransitionProgress);
+      // Cubic easing
+      var ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      studioCamera.position.lerpVectors(studioCamFrom, studioCamTo, ease);
+      var curTarget = new THREE.Vector3().lerpVectors(studioTargetFrom, studioTargetTo, ease);
+      studioCamera.lookAt(curTarget);
+    }
+
+    // Auto-Tour Progression
+    if(autoTourActive){
+      autoTourTimer += delta * 1000;
+      var tourPct = Math.min(100, (autoTourTimer / autoTourDuration) * 100);
+      var pFill = document.getElementById('tour-progress-fill');
+      if(pFill) pFill.style.width = tourPct + '%';
+
+      if(autoTourTimer >= autoTourDuration){
+        autoTourTimer = 0;
+        var nextStage = (studioControls.currentStage + 1) % STAGE_DATA.length;
+        selectStudioStage(nextStage);
+      }
+    }
+
+    // Rotations & Visual Vibrations
+    if(studioTrommel) studioTrommel.rotation.x += 0.024;
+    if(studioAgitator) studioAgitator.rotation.y += 0.018;
+    if(studioDome) studioDome.scale.setScalar(1.0 + Math.sin(time * 2.0) * 0.015);
+
+    // Pulse PSA Column LED rings
+    for(var ri = 0; ri < studioUprightRings.length; ri++){
+      var ringMesh = studioUprightRings[ri];
+      var wave = Math.sin(time * 3.5 + ri * 0.8);
+      ringMesh.scale.setScalar(1.0 + wave * 0.04);
+    }
+
+    // Pulsing Focus Ring
+    if(studioScene.userData.focusRing){
+      studioScene.userData.focusRing.rotation.z += 0.015;
+      studioScene.userData.focusRing.scale.setScalar(1.0 + Math.sin(time * 3.0) * 0.06);
+    }
+
+    // Animate Process Particles
+    // 1. Waste
+    for(var wp of studioParticles.waste){
+      wp.userData.progress += wp.userData.speed;
+      if(wp.userData.progress > 1.0) wp.userData.progress = 0;
+      var prog = wp.userData.progress;
+      wp.position.x = -18.5 + (prog * 6.5);
+      wp.position.y = 1.0 + (prog * 2.8);
+      wp.position.z = 2.0 + wp.userData.lane;
+      wp.rotation.x += wp.userData.rotSpeedX;
+      wp.rotation.y += wp.userData.rotSpeedY;
+    }
+
+    // 2. Methane Bubbles in Dome
+    for(var mb of studioParticles.methaneBubbles){
+      mb.position.y += mb.userData.speedY;
+      if(mb.position.y > 10.8) mb.position.y = 1.0;
+      var wob = Math.sin(time * mb.userData.wobbleSpeed + mb.userData.wobblePhase) * 0.22;
+      mb.position.x = Math.cos(mb.userData.angle) * mb.userData.radius + wob;
+      mb.position.z = Math.sin(mb.userData.angle) * mb.userData.radius + wob;
+    }
+
+    // 3. Raw Gas Flow (Dome -> Scrubber)
+    for(var gp of studioParticles.rawGas){
+      gp.userData.progress += gp.userData.speed;
+      if(gp.userData.progress > 1.0) gp.userData.progress = 0;
+      var gprog = gp.userData.progress;
+      gp.position.x = 0.5 + (gprog * 7.5);
+      gp.position.y = 11.5 - (gprog * 6.5);
+      gp.position.z = -0.2 - (gprog * 0.8);
+    }
+
+    // 4. Pure CBG High-Speed Injection
+    for(var cp of studioParticles.pureCBG){
+      cp.userData.progress += cp.userData.speed;
+      if(cp.userData.progress > 1.0) cp.userData.progress = 0;
+      var cprog = cp.userData.progress;
+      cp.position.x = 8.5 + (cprog * 10.0);
+      cp.position.y = 3.2 - Math.sin(cprog * Math.PI) * 0.7;
+      cp.position.z = -1.0 + (cprog * 2.8);
+    }
+
+    studioRenderer.render(studioScene, studioCamera);
+  }
+  animateStudio();
+
+  // Resize Listener
+  window.addEventListener('resize', function(){
+    if(!container || !studioRenderer || !studioCamera) return;
+    var nw = container.clientWidth;
+    var nh = container.clientHeight;
+    studioCamera.aspect = nw / nh;
+    studioCamera.updateProjectionMatrix();
+    studioRenderer.setSize(nw, nh);
+  });
+}
+
+// Stage Selector & Camera Glide
+function selectStudioStage(idx){
+  studioControls.currentStage = idx;
+  var data = STAGE_DATA[idx];
+  if(!data) return;
+
+  // Update Stepper UI Tabs
+  var steps = document.querySelectorAll('#studio-stepper .stage-step');
+  steps.forEach(function(s, i){
+    if(i === idx) s.classList.add('active');
+    else s.classList.remove('active');
+  });
+
+  // Update Telemetry Panel Content
+  document.getElementById('stage-title').innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> ' + data.title;
+  document.getElementById('stage-status-tag').innerText = data.tag;
+  document.getElementById('stage-desc').innerText = data.desc;
+  document.getElementById('tm-1').innerText = data.m1;
+  document.getElementById('tm-2').innerText = data.m2;
+  document.getElementById('tm-3').innerText = data.m3;
+  document.getElementById('tm-4').innerText = data.m4;
+
+  var tourText = document.getElementById('tour-timer-text');
+  if(tourText) tourText.innerText = 'Stage ' + (idx + 1) + ' of ' + STAGE_DATA.length;
+
+  // Smooth Camera Glide in 3D
+  if(window.THREE && studioCamera){
+    studioCamFrom = studioCamera.position.clone();
+    studioCamTo = new THREE.Vector3(data.camPos[0], data.camPos[1], data.camPos[2]);
+    studioTargetFrom = studioScene.userData.curTarget ? studioScene.userData.curTarget.clone() : new THREE.Vector3(0, 2, 0);
+    studioTargetTo = new THREE.Vector3(data.camTarget[0], data.camTarget[1], data.camTarget[2]);
+    studioScene.userData.curTarget = studioTargetTo;
+    studioTransitionProgress = 0.0;
+
+    // Reposition Highlight Focus Ring
+    if(studioScene.userData.focusRing){
+      studioScene.userData.focusRing.position.set(data.camTarget[0], 0.2, data.camTarget[2]);
+    }
+  }
+}
+
+// Auto-Tour Toggle
+function toggleAutoTour(){
+  autoTourActive = !autoTourActive;
+  autoTourTimer = 0;
+  var btn = document.getElementById('tour-toggle-btn');
+  if(autoTourActive){
+    btn.classList.add('active');
+    btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg> <span>Stop Tour</span>';
+  } else {
+    btn.classList.remove('active');
+    btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg> <span>Auto-Tour</span>';
+    var pFill = document.getElementById('tour-progress-fill');
+    if(pFill) pFill.style.width = '0%';
+  }
+}
+
+// Play / Pause Simulation
+function toggleStudioPlayPause(){
+  studioControls.isPlaying = !studioControls.isPlaying;
+  var btn = document.getElementById('play-pause-btn');
+  if(studioControls.isPlaying){
+    btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg> <span>Pause</span>';
+  } else {
+    btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg> <span>Resume</span>';
+  }
+}
+
+// Reset Studio Camera to Plant Overview
+function resetStudioCamera(){
+  autoTourActive = false;
+  var btn = document.getElementById('tour-toggle-btn');
+  if(btn) btn.classList.remove('active');
+  selectStudioStage(0);
+}
+
+// Studio View Mode Switcher
+function setStudioViewMode(mode){
+  document.querySelectorAll('.studio-view-modes .mode-btn').forEach(function(b){ b.classList.remove('active'); });
+  studioControls.viewMode = mode;
+
+  if(mode === 'realistic'){
+    document.getElementById('view-realistic-btn').classList.add('active');
+    if(studioScene) {
+      studioScene.background.setHex(0x091C16);
+      studioScene.fog = new THREE.FogExp2(0x091C16, 0.012);
+    }
+  } else if(mode === 'xray'){
+    document.getElementById('view-xray-btn').classList.add('active');
+    if(studioScene) {
+      studioScene.background.setHex(0x020E0A);
+      studioScene.fog = new THREE.FogExp2(0x020E0A, 0.016);
+    }
+  } else if(mode === 'night'){
+    document.getElementById('view-night-btn').classList.add('active');
+    if(studioScene) {
+      studioScene.background.setHex(0x010705);
+      studioScene.fog = new THREE.FogExp2(0x010705, 0.02);
+    }
+  }
+}
+
+// ===============================================================
+// FALLBACK 2.5D CANVAS ANIMATION (If WebGL or Three.js is blocked)
+// ===============================================================
+function initCanvasFallback(){
+  var canvases = [
+    { id: 'hero-canvas', mode: 'hero' },
+    { id: 'studio-canvas', mode: 'studio' }
+  ];
+
+  canvases.forEach(function(cfg){
+    var canvas = document.getElementById(cfg.id);
+    if(!canvas) return;
+    var ctx = canvas.getContext('2d');
+    if(!ctx) return;
+
+    var cw = canvas.parentElement.clientWidth;
+    var ch = canvas.parentElement.clientHeight;
+    canvas.width = cw;
+    canvas.height = ch;
+
+    var particles = [];
+    for(var i = 0; i < 40; i++){
+      particles.push({
+        x: Math.random() * cw,
+        y: Math.random() * ch,
+        vx: 1.5 + Math.random() * 2,
+        vy: (Math.random() - 0.5) * 0.8,
+        r: 3 + Math.random() * 4,
+        color: i % 2 === 0 ? '#E8A33D' : '#4EFA90'
+      });
+    }
+
+    function renderFallback(){
+      requestAnimationFrame(renderFallback);
+      ctx.fillStyle = '#0B231C';
+      ctx.fillRect(0, 0, cw, ch);
+
+      // Draw stylized process flow nodes
+      var nodes = [
+        { name: "Waste Intake", x: cw * 0.15, y: ch * 0.5, color: '#C9DDD2' },
+        { name: "Sorting Trommel", x: cw * 0.35, y: ch * 0.5, color: '#E8A33D' },
+        { name: "Digester Dome", x: cw * 0.55, y: ch * 0.5, color: '#4EFA90' },
+        { name: "PSA Upgrading", x: cw * 0.72, y: ch * 0.5, color: '#00E5BE' },
+        { name: "250-Bar CBG", x: cw * 0.88, y: ch * 0.5, color: '#FFB648' }
+      ];
+
+      // Draw connecting energy lines
+      ctx.beginPath();
+      ctx.moveTo(nodes[0].x, nodes[0].y);
+      for(var n = 1; n < nodes.length; n++){
+        ctx.lineTo(nodes[n].x, nodes[n].y);
+      }
+      ctx.strokeStyle = 'rgba(232, 163, 61, 0.4)';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      // Draw particles along the pipeline
+      for(var p of particles){
+        p.x += p.vx;
+        if(p.x > cw) p.x = 0;
+        ctx.beginPath();
+        ctx.arc(p.x, ch * 0.5 + Math.sin(p.x * 0.03) * 12, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 8;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+
+      // Draw Station Nodes
+      for(var nd of nodes){
+        ctx.beginPath();
+        ctx.arc(nd.x, nd.y, 16, 0, Math.PI * 2);
+        ctx.fillStyle = nd.color;
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#FFFDF8';
+        ctx.stroke();
+
+        ctx.fillStyle = '#F6F2E8';
+        ctx.font = 'bold 12px Rubik, Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText(nd.name, nd.x, nd.y + 34);
+      }
+    }
+    renderFallback();
+  });
+}
+
+// ===============================================================
+
+// Circular value-chain upgrade: physical branches, labelled equipment and guided story.
+STAGE_DATA[0].desc='Farm residues, food and market waste, cattle dung and segregated municipal wet waste arrive separately. Weigh, sample and reject hazardous loads. Fibrous crop residues need chopping and suitable pretreatment; blend the accepted organics for a stable digester feed.';
+STAGE_DATA[0].m1='Farm + food + wet waste'; STAGE_DATA[0].m3='Inspect every load';
+STAGE_DATA[1].desc='Screen and sort before digestion. Magnets recover ferrous metal; manual or optical sorting separates suitable plastics and other recyclables for authorised buyers. Remove glass, grit and rejects. Only clean biodegradable material enters the pulper, where water creates pumpable slurry.';
+STAGE_DATA[1].tag='THREE EXITS: ORGANICS / RECOVERY / REJECTS'; STAGE_DATA[1].m3='Buyer-grade recyclables';
+STAGE_DATA[2].desc='In an oxygen-free tank, microbes convert prepared slurry into methane-rich raw biogas and digestate. Mixing and controlled temperature support biology. The gas collects under the dome; the nutrient-containing slurry leaves through a separate outlet. This animation accelerates a process that takes weeks.';
+STAGE_DATA[2].m2='Feed-dependent yield'; STAGE_DATA[2].m3='Illustrative 60% CH₄';
+STAGE_DATA[3].desc='First remove hydrogen sulphide and moisture; then upgrade with PSA or another selected CO₂-removal technology. The illustrative target is 96.5% methane. An analyser checks methane, CO₂, oxygen, sulphur and moisture against the applicable specification and buyer contract. Off-spec gas is reprocessed or safely managed, never dispatched as saleable CBG.';
+STAGE_DATA[3].tag='96.5% CH₄ DESIGN TARGET · TEST BEFORE SALE';
+STAGE_DATA[4].desc='After quality release, compress biomethane into approved high-pressure cascades, with 250 bar shown as the design example. Meter and document the gas, load the transport cascade and dispatch to contracted oil marketing companies, city gas distributors or industrial users. Buyer access, delivery pressure and price depend on signed agreements.';
+STAGE_DATA[4].m4='Contracted gas buyers';
+STAGE_DATA.push({title:'Stage 6: Digestate to Farm Nutrients',tag:'SECOND PROCESS BRANCH · NUTRIENT RECOVERY',desc:'Digestate is separated into solid and liquid fractions. Cure or further process the solids, test nutrient content, pathogens and contaminants, and package compliant organic manure. Treat or recycle liquid within the process where suitable; sell liquid products only when permitted and compliant. Farmers apply the approved product to crops, completing the nutrient loop.',m1:'Digestate slurry',m2:'Dewater → cure → test',m3:'Compliant bio-manure',m4:'Farms / distributors',camPos:[2,8,-14],camTarget:[0,2.5,-9]});
+STAGE_DATA.push({title:'Stage 7: One Feed System, Multiple Revenue Streams',tag:'CBG + RECOVERED MATERIALS + BIO-MANURE',desc:'The same processing system creates three potential sales streams: certified gas to energy buyers, recoverable materials to recyclers and compliant manure to agriculture. Waste-processing fees are an additional opportunity only where contracted. Revenue is not profit: subtract feedstock, transport, utilities, labour, maintenance, disposal, finance and compliance costs.',m1:'Gas + recycling + manure',m2:'Sales depend on contracts',m3:'Costs determine margin',m4:'Circular local economy',camPos:[22,13,23],camTarget:[0,2.5,0]});
+var narratives=[
+ ['Multiple sources, controlled intake','Farm residues · food & market waste · cattle dung · segregated wet garbage','Weigh → inspect → prepare','Avoid feeding mixed garbage directly into the digester.','Value starts with reliable supply','Secure feedstock volume, composition, seasonality and transport agreements.'],
+ ['A sorting line with three destinations','Green: biodegradable pulp → digestion. Blue: recovered materials → recyclers. Grey: rejects → authorised disposal.','Recover saleable materials','Only accepted, clean recyclables have resale value.','Avoid contamination downstream','Glass, grit and hazardous material reduce reliability and manure quality.'],
+ ['Biology makes two outputs','Raw biogas rises; digestate leaves through the nutrient branch. Neither stream disappears.','Illustrative gas composition','60% methane / 40% other gases, mainly CO₂. Actual composition varies.','Time is accelerated','The moving bubbles show flow, not real residence time or glowing microbes.'],
+ ['Clean the gas, then prove its quality','H₂S removal → drying → CO₂ removal → analyser → quality release.','60% → 96.5% methane','Illustrative inlet and design target; not a live sensor reading.','Quality gate before revenue','Meet all applicable gas limits and the buyer’s acceptance conditions.'],
+ ['Turn released gas into deliveries','Approved cascade cylinders → metering & documentation → transport → buyer receiving station.','Potential customers','Oil marketing companies, city gas distributors and industrial energy users.','Sell under an agreement','Show buyers, delivery distance, acceptance limits and contracted volumes in the investment case.'],
+ ['Bring nutrients back to the field','Digestate → screw press → solid curing / processing → laboratory tests → bagging → agriculture.','Liquid is a separate stream','Treat or reuse suitable liquid; do not assume all digestate is ready-to-sell fertiliser.','A second product business','Manure needs quality control, distribution, storage and farmer demand.'],
+ ['One system. Three product markets.','Gas sales + recyclable sales + manure sales; contracted waste service fees may add another income stream.','Revenue is not guaranteed profit','Each stream needs a quality specification, customer and realistic net selling price.','Investor evidence','Feedstock study + performance guarantees + signed offtake + operating-cost model.']
+];
+var story=document.createElement('div'); story.className='investor-story';story.innerHTML='<div class="story-step" id="story-step"></div><div class="story-grid" id="story-grid" aria-live="polite"></div><p class="story-note">Illustrative process animation — not live plant telemetry. Yield, recovery, pressure and purity are design assumptions, not guaranteed outputs. Gas quality reference: <a style="color:#71e9c3" href="https://gailonline.com/cbgQualitySpecification.html" target="_blank" rel="noopener">GAIL published CBG specifications</a>. Confirm the applicable standard and buyer contract.</p>';
+document.querySelector('.studio-viewport-wrap').appendChild(story);
+var stepper=document.getElementById('studio-stepper');
+stepper.innerHTML=STAGE_DATA.map(function(d,i){return '<button type="button" class="stage-step" onclick="selectStudioStage('+i+')"><div class="snum">CHAPTER 0'+(i+1)+'</div><div class="sname">'+['Feedstock intake','Sorting & resale','Biogas + digestate','Upgrade & test','Deliver to buyers','Manure to farms','Revenue streams'][i]+'</div><div class="ssub">'+['Inspect & blend','Three material exits','Oxygen-free biology','Quality before sale','Meter & dispatch','Close the nutrient loop','One system, many outputs'][i]+'</div></button>';}).join('');
+var originalSelect=selectStudioStage;
+selectStudioStage=function(i){originalSelect(i);autoTourTimer=0;document.getElementById('story-step').textContent='CHAPTER '+(i+1)+' / '+STAGE_DATA.length+' · FOLLOW THE MATERIAL';document.getElementById('story-grid').innerHTML=[0,2,4].map(function(j){return '<div class="story-box"><strong>'+narratives[i][j]+'</strong><p>'+narratives[i][j+1]+'</p></div>';}).join('');stepper.querySelectorAll('button').forEach(function(b,n){b.setAttribute('aria-pressed',n===i?'true':'false');});};
+var originalBuild=buildProceduralPlant;
+buildProceduralPlant=function(T,m){
+ var result=originalBuild(T,m),g=result.plantGroup,flows=[];
+ function box(x,y,z,w,h,d,color){var o=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color:color,roughness:.65}));o.position.set(x,y,z);g.add(o);return o;}
+ function label(text,x,y,z,color){var c=document.createElement('canvas');c.width=768;c.height=112;var ctx=c.getContext('2d');ctx.fillStyle='#0b231cee';ctx.fillRect(0,0,768,112);ctx.strokeStyle=color||'#8af2bb';ctx.lineWidth=5;ctx.strokeRect(3,3,762,106);ctx.fillStyle=color||'#edfff2';ctx.font='bold 32px Arial';ctx.textAlign='center';ctx.fillText(text,384,68);var tex=new T.CanvasTexture(c),sp=new T.Sprite(new T.SpriteMaterial({map:tex,depthTest:false}));sp.position.set(x,y,z);sp.scale.set(8,1.17,1);sp.renderOrder=8;sp.visible=false;g.add(sp);}
+ function route(points,color){var curve=new T.CatmullRomCurve3(points.map(function(p){return new T.Vector3(p[0],p[1],p[2]);}));g.add(new T.Mesh(new T.TubeGeometry(curve,48,.11,8,false),new T.MeshStandardMaterial({color:color})));for(var i=0;i<12;i++){var bead=new T.Mesh(new T.SphereGeometry(.19,8,8),new T.MeshBasicMaterial({color:color}));g.add(bead);flows.push({mesh:bead,curve:curve,offset:i/12});}}
+ // Separate recyclable and reject bays behind the sorting line.
+ box(-13,.8,-7,3,1.6,2,0x318db9);box(-18,.6,-7,2,1.2,2,0x69756e);
+ for(var k=0;k<8;k++)box(-14+(k%4)*.6,1.8,-7+Math.floor(k/4)*.5,.35,.4,.35,0x95b9d0);
+ route([[-8,4,-1],[-11,3,-4],[-13,2,-7]],0x53c8ff);route([[-9,3,-1],[-16,2,-4],[-18,1,-7]],0x9fa9a3);
+ label('RECOVERED MATERIALS → RECYCLERS',-13,4,-8,'#78d5ff');label('REJECTS → SAFE DISPOSAL',-19,2,-10,'#bec8c1');
+ // Visible digestate branch, dewatering machine and manure bags.
+ route([[0,2,0],[4,1,-5],[2,1.5,-9],[0,1,-12]],0xbc9b62);
+ box(1,1,-10,3,1.6,2,0xb3c3b0);var screw=new T.Mesh(new T.CylinderGeometry(.5,.5,3,16),m.stainless);screw.rotation.z=Math.PI/2;screw.position.set(1,2,-10);g.add(screw);
+ for(var b=0;b<9;b++)box(-3+(b%3)*.75,.4+Math.floor(b/3)*.65,-13,.62,.6,.85,0xd7bf83);
+ route([[1,1,-10],[6,.6,-12],[7,.6,-16]],0x56cfd1);box(7,.5,-16,2,1,2,0x278d98);
+ label('DIGESTATE → DEWATER / CURE / TEST',0,5,-10,'#f1d392');label('MANURE → FARMERS',-3,3.5,-14,'#c9ed98');label('LIQUID → TREAT / REUSE',8,2,-17,'#7ce4e8');
+ // Cultivated field physically closes the nutrient loop.
+ box(-8,.1,-17,8,.2,5,0x735538);
+ for(var row=0;row<4;row++)for(var col=0;col<9;col++){var crop=new T.Mesh(new T.ConeGeometry(.22,.75,5),m.pipeGreen);crop.position.set(-11.5+col*.85,.55,-19+row*1.15);g.add(crop);}
+ route([[-3,1,-13],[-5,1,-16],[-8,1,-17]],0xc38f44);label('FARM → FEEDSTOCK → FARM',-8,2.8,-20,'#a9ec8d');
+ label('FARM / FOOD / WET WASTE',-17,6,3);label('ORGANICS → PULP → DIGESTER',-7,7,1);label('RAW BIOGAS · ~60% CH₄',0,13,0,'#ffcf80');label('CLEAN → UPGRADE → TEST',9,9,-1,'#7ae4eb');label('CBG → CONTRACTED BUYERS',18,7,4,'#ffcf80');
+ route([[18,1,4],[21,1,9],[17,1,15]],0xffbf53);box(17,1.5,16,5,3,3,0x497c76);label('OMC / CGD / INDUSTRY',17,5,16,'#ffcf80');
+ g.userData.circularFlows=flows;return result;
+};
+// Animate new material branches with the same pause and renderer lifecycle.
+if(window.THREE){var oldRender=THREE.WebGLRenderer.prototype.render;THREE.WebGLRenderer.prototype.render=function(scene,camera){var t=performance.now()/1000;scene.traverse(function(o){if(o.userData.circularFlows){if(scene===studioScene&&!studioControls.isPlaying)return;o.userData.circularFlows.forEach(function(f){f.mesh.position.copy(f.curve.getPointAt((t*.09+f.offset)%1));});}});return oldRender.call(this,scene,camera);};}
+window.addEventListener('DOMContentLoaded',function(){selectStudioStage(0);if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){if(studioControls.isPlaying)toggleStudioPlayPause();} });
+
+
+var overviewLines=[
+'<strong>01 · Receive suitable waste.</strong> Farms, markets, food businesses and wet-waste collection supply biodegradable feedstock. Weigh and inspect loads, prepare fibrous residues and blend for stable digestion.',
+'<strong>02 · Separate before digestion.</strong> Recover buyer-grade plastics and metals. Glass, grit and unusable materials go to authorised disposal. Clean biodegradable material is pulped into slurry.',
+'<strong>03 · Biology creates two outputs.</strong> Microbes digest slurry without oxygen. Raw biogas rises into the gas holder; nutrient-containing digestate leaves separately. Real digestion takes weeks; this animation speeds up the process.',
+'<strong>04 · Upgrade and verify quality.</strong> Remove hydrogen sulphide, moisture and carbon dioxide. The illustrated methane target is 96.5%, from roughly 60% raw gas. Test all required parameters; off-spec gas cannot be dispatched as compliant CBG.',
+'<strong>05 · Sell and deliver CBG.</strong> Quality-approved gas is compressed into certified cascades and metered for delivery. Potential customers include oil marketing companies (OMCs), city gas distributors (CGD) and industrial users, under supply contracts.',
+'<strong>06 · Make manure from digestate.</strong> Separate solids and liquid. Process or cure solids, test quality and package compliant bio-manure. Treat or suitably reuse liquid; raw digestate is not automatically a saleable fertiliser.',
+'<strong>07 · Sell recovered materials.</strong> Suitable recovered plastics and scrap add another potential sales stream. Value depends on cleanliness, recovery costs and an authorised buyer. Reject disposal remains a cost.',
+'<strong>08 · Close the farm loop.</strong> Approved manure returns nutrients to agriculture. Suitable farm residues can feed the plant again. Gas, recyclables and manure create three potential revenues; feedstock, transport, processing and financing costs determine profit.'
+];
+var overviewIndex=0,overviewRunning=!window.matchMedia('(prefers-reduced-motion: reduce)').matches,overviewElapsed=0;
+function showOverview(){document.getElementById('overview-caption').innerHTML=overviewLines[overviewIndex];document.querySelectorAll('.overview-node').forEach(function(n,i){n.classList.toggle('active',i===overviewIndex);});document.getElementById('overview-play').textContent=overviewRunning?'Pause explanation':'Play explanation';document.querySelectorAll('.flow-map .flow').forEach(function(p){p.style.animationPlayState=overviewRunning?'running':'paused';});}
+window.addEventListener('DOMContentLoaded',function(){showOverview();setInterval(function(){if(overviewRunning&&!document.hidden){overviewElapsed++;if(overviewElapsed>=10){overviewIndex=(overviewIndex+1)%8;overviewElapsed=0;showOverview();}}},1000);document.getElementById('overview-play').onclick=function(){overviewRunning=!overviewRunning;showOverview();};document.getElementById('overview-restart').onclick=function(){overviewIndex=0;overviewElapsed=0;showOverview();};document.getElementById('overview-fullscreen').onclick=async function(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.getElementById('complete-flow').requestFullscreen();}catch(e){document.getElementById('complete-flow').scrollIntoView();}};if(studioCamera)selectStudioStage(0);});
+
+// INITIALIZATION ORCHESTRATION
+// ===============================================================
+window.addEventListener('DOMContentLoaded', function(){
+  if(window.THREE){
+    try {
+      initHero3D();
+      initStudio3D();
+      selectStudioStage(0);
+    } catch(err){
+      console.warn('WebGL init error, using fallback:', err);
+      initCanvasFallback();
+    }
+  } else {
+    // If CDN is blocked or offline, use high-speed 2.5D animated canvas fallback
+    initCanvasFallback();
+  }
+});
+</script>
+
+<script>
+/* Old 3D studio buttons now jump to the story animation */
+(function(){var map={0:0,1:1,2:2,3:3,4:4,5:5,6:6};var t0=Date.now();
+window.selectStudioStage=function(i){var ev=window.event;if(!ev||!ev.isTrusted||ev.type!=='click')return;if(window.cbgStoryJump)window.cbgStoryJump(map[i]!=null?map[i]:0);};
+['setStudioViewMode','toggleAutoTour','toggleStudioPlayPause','resetStudioCamera'].forEach(function(n){window[n]=function(){};});
+})();
+</script>
+<div class="wm-layer" id="wm-page" aria-hidden="true"></div>
+<div class="brand-corner" aria-hidden="true">© Kumaresan Ramasamy · Confidential</div>
+<script>
+/* Watermark: owner name + (optional) viewer name from the link, e.g. ?for=Ravi%20Kumar */
+(function(){
+  var OWNER='KUMARESAN RAMASAMY';
+  var q=new URLSearchParams(location.search), viewer=(q.get('for')||'').replace(/[<>&"]/g,'').trim().slice(0,40);
+  var d=new Date(), date=d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+  var line2=viewer?('Shared with '+viewer+' · '+date):('Confidential · '+date);
+  function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  function tile(op){
+    var w=460,h=260;
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'"><g transform="rotate(-28 '+w/2+' '+h/2+')" font-family="Arial, sans-serif" text-anchor="middle">'+
+      '<text x="'+w/2+'" y="'+(h/2-6)+'" font-size="22" font-weight="800" letter-spacing="3" fill="#808080" fill-opacity="'+op+'">© '+esc(OWNER)+'</text>'+
+      '<text x="'+w/2+'" y="'+(h/2+20)+'" font-size="14" font-weight="700" fill="#808080" fill-opacity="'+op+'">'+esc(line2)+'</text></g></svg>';
+    return 'url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'")';
+  }
+  var page=document.getElementById('wm-page'); if(page) page.style.backgroundImage=tile(0.16);
+  var st=document.getElementById('wm-stage'); if(st) st.style.backgroundImage=tile(0.22);
+  var note=document.getElementById('wm-viewer-note'); if(note&&viewer) note.textContent=' · Personal copy for '+viewer;
+})();
+</script>
+</body>
+</html>

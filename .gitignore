@@ -1,0 +1,9 @@
+*.bak
+.DS_Store
+Thumbs.db
+
+# Private business files: never upload
+*.xlsx
+*.docx
+*.pdf
+City_Garbage_to_Clean_Gas*.html
